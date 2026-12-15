@@ -1,0 +1,11 @@
+{
+  "game_id": "FIBA-132947-CAN-FRA",
+  "video_url": "https://www.youtube.com/watch?v=LW87yF2KZ-U",
+  "official_reference_url": "https://www.fiba.basketball/en/events/fiba-u17-basketball-world-cup-2026/games/132947-CAN-FRA#boxscore",
+  "excerpt_source_start_s": 648,
+  "excerpt_duration_requested_s": 362,
+  "team_uniforms": {"CAN": "white", "FRA": "navy"},
+  "roster_status": "awaiting accessible official reference",
+  "court_calibration": null,
+  "inference_uses_official_statistics": false
+}

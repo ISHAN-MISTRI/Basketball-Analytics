@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "detector": {
+    "filename": "checkpoint_best_ema.pth",
+    "architecture": "RFDETRSmall",
+    "classes": 10,
+    "sha256": "79d3b8fbe5db23759b49774797fe7bb9873d03bab7dfab0537e4e240c05b68a4",
+    "bytes": 127507287,
+    "provenance": "Existing project checkpoint, tested locally. Training data and redistribution license have not yet been established.",
+    "handoff": "Supply this exact checkpoint separately after confirming rights. No model binary is committed.",
+    "class_mapping_source": "Original detector.py trained-class mapping; the older configs/classes.yaml differs and must not be used with this checkpoint."
+  },
+  "ocr": {
+    "engine": "EasyOCR 1.7.2, English",
+    "files": [
+      "craft_mlt_25k.pth",
+      "english_g2.pth"
+    ],
+    "acquisition": "EasyOCR official model downloader, or existing verified local cache. Not committed.",
+    "sha256": {
+      "craft_mlt_25k.pth": "4a5efbfb48b4081100544e75e1e2b57f8de3d84f213004b14b85fd4b3748db17",
+      "english_g2.pth": "e2272681d9d67a04e2dff396b6e95077bc19001f8f6d3593c307b9852e1c29e8"
+    }
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "torch": "2.6.0+cu126",
+    "gpu_tested": "NVIDIA GTX 1650 4GB"
+  },
+  "training_required_for_baseline": false,
+  "automatic_full_game_statistics_validated": false
+}
