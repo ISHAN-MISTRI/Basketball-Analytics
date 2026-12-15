@@ -1,5 +1,15 @@
 # France–Canada evaluation, December 16, 2026
 
+## Updated client sample
+
+The revised video now uses the accepted Serbia–Slovenia film-room layout at 1920×1080 and 25 FPS. It includes reviewed jersey/name intervals on both teams, a registered top-down court, approximate reviewed shot zones, cumulative player shooting cards and a final comparison slate. Unsupported close-up detections, including coaches, are suppressed. The map pauses when calibration fails physical checks.
+
+All 18 shot decisions in the 362-second sample are now visually reviewed with official-reference assistance: 16 FG attempts, two missed FT attempts, nine field goals made and 19 points (Canada 6, France 13). Shooting counts are available for nine players with attempts, with separate zero-attempt rows for the remainder of the roster. All 312 reviewed shooting-field comparisons match the same-interval reference. Other statistics remain pending. This is review/reference-assisted agreement, not an independent or fully automatic accuracy claim.
+
+The independent candidate pipeline now combines action poses, an additional basket-crop detector pass and ball/rim cues, while grouping duplicates and rejecting isolated one-frame cues. An internal diagnostic finds a temporal candidate for 15/18 reviewed events versus 10/18 in the earlier action-only baseline, with 27 proposals versus 38. These are development-sample temporal associations, not verified shooter/outcome precision. Raw predictions and reviewed corrections stay separate.
+
+The original audit below is retained as the initial checkpoint.
+
 The first deliverable is an honest development evaluation of the opening 362 seconds, not a completed automatic full-game statistical service. The official game ends Canada 76, France 97. The excerpt ends around Q1 05:30 with Canada 6, France 13. These scopes must stay separate.
 
 ## What works in this evaluation
@@ -29,10 +39,7 @@ No training is needed to test the existing detector. The next model-development 
 
 ## Next checkpoint inside the 10-hour cap
 
-1. Confirm the shot ledger frame by frame, including both free throws and replay exclusions.
-2. Review identity hypotheses and identify track switches, then attach accepted player identities to accepted events.
-3. Measure true missed/false events and identity/outcome correctness on a separate segment.
-4. Improve the main failure category before expanding to longer/full-game coverage.
+The excerpt shot ledger, free throws, replay exclusion and bounded identity review are complete for this sample. The next evaluation should measure missed/false events and identity/outcome correctness on a separate segment, then address the main failure category before expanding to longer/full-game coverage. No autonomous full-game completion is implied by the reviewed sample.
 5. Keep unresolved report sections pending until the evidence supports them.
 
 The cap applies to the round as a whole. Session elapsed time is not automatically a human timesheet or a claim for ten billable hours.

@@ -21,7 +21,7 @@ For a fresh environment, install a compatible PyTorch build from its official in
 
 ```powershell
 $env:PYTHONPATH = "$PWD/src"
-& '../serbia-slovenia-demo/.venv/Scripts/python.exe' -m basketball_ai.cli doctor --weights '../basketball-ai-v2/basketball_analytics/checkpoint_best_ema.pth'
+& '../serbia-slovenia-demo/.venv/Scripts/python.exe' -m basketball_ai.cli doctor --weights 'models/checkpoint_best_ema.pth'
 & '../serbia-slovenia-demo/.venv/Scripts/python.exe' -m unittest discover -s tests -v
 ```
 
@@ -39,7 +39,9 @@ Only this curated repository is intended for code review. Do not share the surro
 
 ## Current France–Canada results
 
-Open `outputs/france-canada/France Canada - Review Summary.html` in Chrome. It links the tracking baseline, comparison CSVs, action review gallery and the three-page Word draft. See `docs/round-findings.md` for the feasibility assessment and honest client wording. This is a 362-second development evaluation, not a completed full-game automatic statistical report.
+The latest client video is `outputs/france-canada/presentation_v3/France Canada - Michael Sample.mp4`: the accepted Serbia–Slovenia film-room design, 1920×1080 at 25 FPS, 362 seconds of film and a ten-second reviewed-statistics slate. The adjacent player shooting CSV and reviewed-versus-official CSV distinguish reviewed results from autonomous model predictions. The original low-frame-rate diagnostic videos remain available as development baselines.
+
+`outputs/france-canada/France Canada - Review Summary.html` records the earlier initial audit, raw comparison status and Word draft. See `docs/round-findings.md` for the current feasibility assessment. This is still an excerpt evaluation, not a completed full-game automatic statistical service.
 
 The local model binaries are now centralized under `models/`: the RF-DETR checkpoint and `easyocr/` detector/recognizer. They match the SHA-256 values in the manifest and remain excluded from Git. The working Python environment remains the sibling `.venv`; do not copy that environment into a source checkout.
 
@@ -58,7 +60,7 @@ python tools/build_summary.py --data data/france-canada --output outputs/france-
 python -m unittest discover -s tests -v
 ```
 
-The review/evaluation tools depend on separately captured, local reference files. Capture and validate those through `export_reference.py`; never send them into raw detector inference. The roster contains names/numbers only. Frame-level shot annotations, verified identities and game-specific court calibration are still pending. A movie with smooth boxes is not evidence of correct statistical attribution.
+The review/evaluation tools depend on separately captured, local reference files. Capture and validate those through `export_reference.py`; never send them into raw detector inference. The roster contains names/numbers only. The latest presentation adds bounded reviewed identities, reviewed shooting events and game-specific calibration, as described below. Automatic attribution and held-out validation remain pending. A movie with smooth boxes is not evidence of correct statistical attribution.
 
 For Word export, install `.[reports]` or use the bundled document Python environment containing `lxml`. Supply the retained client template explicitly with `tools/export_word.py --template ... --content ... --output ...`; private templates are not in Git. Export checks sentence counts and preserves all package parts except the document body and source-link relationships. Final pagination was rendered with installed Microsoft Word and checked page by page.
 
@@ -69,3 +71,18 @@ Nine unit tests cover evidence counting, duplicate rejection, unknown values, co
 The copied detector checkpoint also passed a separate one-frame CUDA inference smoke check with a new empty Hugging Face cache and both Hugging Face/Transformers offline modes enabled. The existing trained checkpoint did not need an additional model download for that check.
 
 `environment-lock.txt` records the tested ML environment. Install the specified CUDA PyTorch wheels from the official PyTorch index before using the lock file on another machine. Document-export packages belong to the optional reports environment. Source formatting uses Black 25.1.0; development tool binaries are untracked.
+
+## Client presentation pipeline
+
+The client presentation uses the same design and visual components as the accepted Serbia–Slovenia presentation, while reading this game's data. It runs with the Windows Segoe UI fonts. Raw predictions are retained separately; original demos and client documents are not modified.
+
+1. `refine_sample.py`: class-agnostic NMS, camera-motion compensation, colour-gated association and short, labelled gap estimates. Jersey evidence is linked only through unique box overlap.
+2. `refine_rim_ball.py`: a separate CUDA inference pass on basket crops, preserving checkpoint/source hashes and all raw observations.
+3. `merge_ball_path.py`: brown-ball appearance gates, forward/backward optical-flow checks, face rejection and bounded same-camera interpolation. Observed/flow-supported and estimated states remain distinct.
+4. `calibrate_sample.py` then `stabilize_sample_court.py`: four game-specific reviewed lane anchors, SIFT/RANSAC registration, physical-bounds rejection and bounded smoothing. Uncalibrated views pause the map; no older game's homography is reused.
+5. `propose_sample_shots.py`: poses plus ball/rim cues and scoreboard observations, with duplicate grouping and single-frame rejection. No official scoring or reviewed event file is read.
+6. `verified/identity_intervals.json` and `verified/reviewed_shots.json`: assistant visual review of jersey crops/film, with official event-reference assistance. Mixed trajectories are trimmed. These decisions are not represented as autonomous predictions or client approval.
+7. `compare_reviewed_sample.py`: accepted shooting-event aggregation, same-interval reference checks and separate full-game context. Rebounds, assists and other unreviewed categories stay pending.
+8. `render_client_sample.py`: normal-speed 25 FPS source film, interpolated local boxes only within the same scene, reviewed identities, court panels, cumulative shooting cards and the final comparison slate.
+
+The new reviewed sample contains 18 attempts (16 FG and two FT), nine scoring/attempting players and 19 points in total. Its reviewed shooting fields match the same-interval official reference. That agreement uses reference assistance and is not an independent model-accuracy result. An internal development diagnostic improves one-to-one temporal candidate coverage from 10/18 to 15/18 while reducing proposals from 38 to 27; shooter identity and outcome are not validated by temporal proximity alone.
