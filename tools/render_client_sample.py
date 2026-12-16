@@ -89,7 +89,11 @@ def annotate_film(frame, people, identities, t, ball, closeup=False):
         b = p["box"]
         identity = identities.get(p["track_id"])
         pid = None
-        observed = team(appearance(frame, b))
+        observed = (
+            p["team"]
+            if p.get("team_from_current_torso_image")
+            else team(appearance(frame, b))
+        )
         if (
             identity
             and identity["start_s"] <= t < identity["end_s"]

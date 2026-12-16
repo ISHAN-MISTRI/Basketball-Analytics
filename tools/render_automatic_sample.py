@@ -206,6 +206,154 @@ def chart(im, events, t):
     return len(done)
 
 
+def control_cards(im, state, names):
+    d = ImageDraw.Draw(im)
+    c = state["cumulative"]
+    for x in (32, 460):
+        d.rounded_rectangle(
+            (x, 938, x + 410, 1028), radius=12, fill=PANEL, outline=LINE
+        )
+    team = state["team"]
+    colour = TEAM.get(team, GOLD)
+    d.rounded_rectangle((32, 952, 36, 1013), radius=2, fill=colour)
+    label(d, "ESTIMATED POSSESSION", (50, 947), 14, colour, True)
+    live = state["clock_state"] == "running_clock"
+    certain = state["status"] in ("supported", "trajectory_supported") and live
+    pill(
+        d,
+        "SUPPORTED" if certain else "UNCERTAIN",
+        305,
+        949,
+        colour if certain else GOLD,
+        "#1c2b3c",
+        11,
+    )
+    pid = state["player_id"]
+    who = (
+        names[pid]["name"]
+        if pid in names
+        else f"{team} control · player ?" if team else "Ball control unresolved"
+    )
+    if state["clock_state"] == "clock_stopped":
+        who = "Clock stopped · not timed"
+    label(d, who, (50, 970), 20, FG, True)
+    shares = c["share_of_resolved_control_pct"]
+    coverage = c["live_view_control_coverage_pct"]
+    cov = f"{coverage:.0f}%" if coverage is not None else "--"
+    if coverage is not None and coverage >= 50:
+        can = f"{shares['CAN']:.0f}%" if shares["CAN"] is not None else "--"
+        fra = f"{shares['FRA']:.0f}%" if shares["FRA"] is not None else "--"
+        text = f"Resolved CAN {can} / FRA {fra} · coverage {cov}"
+    else:
+        text = f"Observed CAN {c['control_time_s']['CAN']:.0f}s / FRA {c['control_time_s']['FRA']:.0f}s · coverage {cov}"
+    label(d, text, (50, 998), 14, MUTED, True)
+    d.rounded_rectangle((460, 952, 464, 1013), radius=2, fill=GOLD)
+    label(d, "VISIBLE AI DRIBBLES", (478, 947), 14, GOLD, True)
+    pill(d, "PARTIAL", 761, 949, GOLD, "#1c2b3c", 11)
+    label(
+        d,
+        f"{c['detected_dribbles']} detected · {c['possible_dribbles']} possible",
+        (478, 970),
+        21,
+        FG,
+        True,
+    )
+    tc = c["team_dribbles"]
+    text = f"Detected · CAN {tc['CAN']['detected']} / FRA {tc['FRA']['detected']}"
+    if tc["unknown"]["detected"]:
+        text += f" / team ? {tc['unknown']['detected']}"
+    label(d, text, (478, 998), 16, MUTED, True)
+
+
+def control_slate(control):
+    s = control["summary"]
+    im = Image.new("RGB", (1920, 1080), BG)
+    d = ImageDraw.Draw(im)
+    label(d, "FILM ROOM", (64, 35), 20, GREEN, True)
+    label(
+        d, "France vs Canada · possession and dribble estimates", (64, 85), 37, FG, True
+    )
+    label(
+        d,
+        "Calculated from neural ball/player/wrist observations and temporal motion checks.",
+        (64, 148),
+        25,
+        MUTED,
+    )
+    panels = [
+        (
+            "Visible dribbles",
+            f"{s['detected_dribbles']} detected / {s['possible_dribbles']} possible",
+            GOLD,
+        ),
+        (
+            "Resolved control coverage",
+            f"{s['live_view_control_coverage_pct'] or 0:.1f}% of eligible live wide views",
+            BLUE,
+        ),
+    ]
+    for i, (title, value, col) in enumerate(panels):
+        x = 64 + i * 900
+        d.rounded_rectangle((x, 240, x + 860, 460), radius=16, fill=PANEL, outline=LINE)
+        label(d, title, (x + 26, 269), 28, MUTED, True)
+        label(d, value, (x + 26, 330), 37, col, True)
+    shares = s["share_of_resolved_control_pct"]
+    tc = s["team_dribbles"]
+    for i, team in enumerate(["CAN", "FRA"]):
+        y = 520 + i * 95
+        share = f"{shares[team]:.1f}%" if shares[team] is not None else "unresolved"
+        label(
+            d,
+            f"{team}: {tc[team]['detected']} detected + {tc[team]['possible']} possible dribbles",
+            (64, y),
+            29,
+            TEAM[team],
+            True,
+        )
+        text = (
+            f"{share} of resolved control · {s['control_time_s'][team]:.1f}s supported"
+            if (s["live_view_control_coverage_pct"] or 0) >= 50
+            else f"{s['control_time_s'][team]:.1f}s observed control · full possession share unknown"
+        )
+        label(d, text, (980, y), 23, FG)
+    label(
+        d,
+        f"Unresolved eligible live-view time: {s['unresolved_live_view_s']:.1f}s. Unknown time is excluded from the team shares.",
+        (64, 750),
+        25,
+        GOLD,
+    )
+    label(
+        d,
+        "Control time describes visible ball control, not official team-possession counts.",
+        (64, 805),
+        25,
+        MUTED,
+    )
+    label(
+        d,
+        "Possible bounces are separate; stopped-clock bounces and camera-cut joins are excluded.",
+        (64, 858),
+        25,
+        MUTED,
+    )
+    label(
+        d,
+        "Counts are incomplete AI estimates. No official dribble reference or full-game accuracy claim.",
+        (64, 940),
+        25,
+        CORAL,
+    )
+    label(
+        d,
+        "The following shooting audit remains unchanged; these additions do not fix shooter attribution.",
+        (64, 995),
+        23,
+        MUTED,
+    )
+    return im
+
+
 def main():
     p = argparse.ArgumentParser()
     for k in [
@@ -220,6 +368,7 @@ def main():
     ]:
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--preview-time", type=float)
+    p.add_argument("--control", type=Path)
     a = p.parse_args()
     cv2.setNumThreads(2)
     pred = json.loads(a.predictions.read_text())
@@ -231,6 +380,10 @@ def main():
     frames = json.loads(a.tracks.read_text())["frames"]
     times = [f["t"] for f in frames]
     balls = json.loads(a.ball.read_text())["frames"]
+    bt = [b["t"] for b in balls]
+    control = json.loads(a.control.read_text()) if a.control else None
+    control_frames = control["frames"] if control else []
+    control_times = [s["t"] for s in control_frames]
     court = json.loads(a.court.read_text())["frames"]
     ct = [f["t"] for f in court]
     roster = json.loads(a.roster.read_text())
@@ -270,7 +423,11 @@ def main():
     )
     label(
         d,
-        "RECENT AI PREDICTIONS  /  PARTIAL DETECTED COUNTS",
+        (
+            "LIVE POSSESSION  /  AI DRIBBLES  /  LATEST SHOT"
+            if control
+            else "RECENT AI PREDICTIONS  /  PARTIAL DETECTED COUNTS"
+        ),
         (32, 911),
         15,
         MUTED,
@@ -278,7 +435,11 @@ def main():
     )
     label(
         d,
-        "Names and counts are uncorrected AI predictions. Positions use manually calibrated floor geometry.",
+        (
+            "AI estimates only. Possible bounces stay separate. Control shares exclude unknown time; positions use manual floor calibration."
+            if control
+            else "Names and counts are uncorrected AI predictions. Positions use manually calibrated floor geometry."
+        ),
         (32, 1043),
         16,
         MUTED,
@@ -360,17 +521,28 @@ def main():
                     b = (1 - u) * b + u * np.array(n["box"])
                 q["box"] = b.tolist()
                 people.append(q)
-            ball = dict(balls[fi])
-            nb = balls[min(fi + 1, len(balls) - 1)]
+            bi = max(0, bisect.bisect_right(bt, t) - 1)
+            ball = dict(balls[bi])
+            nb = balls[min(bi + 1, len(balls) - 1)]
+            if control:
+                uniform = {
+                    u["track_id"]: u["team"]
+                    for u in ball.get("uniform_observations", [])
+                }
+                for person in people:
+                    if uniform.get(person["track_id"]):
+                        person["team"] = uniform[person["track_id"]]
+                        person["team_from_current_torso_image"] = True
             if (
                 ball["point"] is not None
                 and nb["point"] is not None
-                and following["scene"] == f["scene"]
+                and ball["scene"] == f["scene"]
+                and nb["scene"] == ball["scene"]
                 and np.linalg.norm(np.array(nb["point"]) - ball["point"]) < 250
             ):
                 u = (
-                    (t - f["t"]) / (following["t"] - f["t"])
-                    if following["t"] > f["t"]
+                    (t - ball["t"]) / (nb["t"] - ball["t"])
+                    if nb["t"] > ball["t"]
                     else 0
                 )
                 ball["point"] = (
@@ -384,6 +556,40 @@ def main():
                 ball,
                 closeup=f["mode"] == "closeup",
             )
+            cs = (
+                control_frames[max(0, bisect.bisect_right(control_times, t) - 1)]
+                if control
+                else None
+            )
+            if (
+                cs
+                and cs["track_id"]
+                and f["mode"] == "wide"
+                and cs["clock_state"] == "running_clock"
+            ):
+                person = next(
+                    (p for p in people if p["track_id"] == cs["track_id"]), None
+                )
+                if person:
+                    b = person["box"]
+                    x, y = int((b[0] + b[2]) / 3), int(b[3] * 2 / 3)
+                    cv2.ellipse(
+                        film, (x, y), (24, 9), 0, 0, 360, (90, 205, 245), 2, cv2.LINE_AA
+                    )
+                    cv2.putText(
+                        film,
+                        (
+                            "CONTROL"
+                            if cs["status"] in ("supported", "trajectory_supported")
+                            else "CONTROL?"
+                        ),
+                        (max(0, x - 38), max(18, y - 18)),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.42,
+                        (90, 205, 245),
+                        1,
+                        cv2.LINE_AA,
+                    )
             named.update(p["player_id"] for p in visible if p["player_id"])
             im = background.copy()
             im.paste(Image.fromarray(cv2.cvtColor(film, cv2.COLOR_BGR2RGB)), (32, 152))
@@ -444,8 +650,8 @@ def main():
             n = chart(im, events, t)
             done = [e for e in events if e["confirmed_after_s"] <= t]
             totals = aggregate_predictions(done, roster)
-            recent = list(reversed(done[-3:]))
-            if not recent:
+            recent = [done[-1]] if control and done else list(reversed(done[-3:]))
+            if not recent and not control:
                 label(
                     d,
                     "Waiting for video evidence — no official events are inserted.",
@@ -453,7 +659,7 @@ def main():
                     23,
                     MUTED,
                 )
-            for j, e in enumerate(recent):
+            for j, e in enumerate(recent, start=2 if control else 0):
                 x = 32 + j * 428
                 colour = TEAM.get(e["team"], MUTED)
                 d.rounded_rectangle(
@@ -494,6 +700,35 @@ def main():
                     "#1c2b3c",
                     12,
                 )
+            if control:
+                control_cards(im, cs, names)
+                if not recent:
+                    d.rounded_rectangle(
+                        (888, 938, 1298, 1028), radius=12, fill=PANEL, outline=LINE
+                    )
+                    label(d, "LATEST AI SHOT", (906, 947), 14, MUTED, True)
+                    label(d, "Waiting for evidence", (906, 975), 22, MUTED)
+                latest = [
+                    e
+                    for e in control["events"]
+                    if e["status"] != "excluded"
+                    and 0 <= t - e["decision_time_s"] < 0.65
+                ]
+                if latest:
+                    e = latest[-1]
+                    pill(
+                        d,
+                        (
+                            "AI DRIBBLE +1"
+                            if e["status"] == "detected"
+                            else "POSSIBLE BOUNCE"
+                        ),
+                        1045,
+                        162,
+                        BLUE if e["status"] == "detected" else GOLD,
+                        "#172331",
+                        13,
+                    )
             label(d, f"{n} AI attempts · counts incomplete*", (1510, 1043), 16, GOLD)
             if a.preview_time is not None:
                 im.save(a.output, quality=94)
@@ -504,7 +739,10 @@ def main():
                     print(f"Automatic client presentation {i}/9050", flush=True)
         if encoder:
             comparison = json.loads(a.comparison.read_text())
-            for j, slate in enumerate(audit_slates(comparison)):
+            slates = ([control_slate(control)] if control else []) + audit_slates(
+                comparison
+            )
+            for j, slate in enumerate(slates):
                 slate.save(
                     a.output.parent / f"automatic_audit_slate_{j}.jpg", quality=95
                 )
@@ -524,8 +762,8 @@ def main():
             "resolution": [1920, 1080],
             "frame_count": count,
             "film_duration_s": 362,
-            "comparison_slates_duration_s": 20,
-            "total_duration_s": 382,
+            "comparison_slates_duration_s": 30 if control else 20,
+            "total_duration_s": 392 if control else 382,
             "prediction_sha256": hashlib.sha256(a.predictions.read_bytes()).hexdigest(),
             "automatic_predictions": True,
             "official_data_in_prediction_counters": False,
@@ -533,6 +771,12 @@ def main():
             "named_player_ids": sorted(named),
             "court_calibration": "Manual floor anchors plus automatic registration",
             "limitations": "Uncorrected predictions; player counts incomplete and can be wrong",
+            "control_sha256": (
+                hashlib.sha256(a.control.read_bytes()).hexdigest() if control else None
+            ),
+            "possession_and_dribbles": (
+                "Video-only estimates; possible counts separate" if control else None
+            ),
         }
         (a.output.parent / "automatic_presentation_manifest.json").write_text(
             json.dumps(manifest, indent=2)

@@ -41,7 +41,9 @@ Only this curated repository is intended for code review. Do not share the surro
 
 ## Current France–Canada results
 
-The latest client video is `outputs/france-canada/presentation_v3/France Canada - Michael Sample.mp4`: the accepted Serbia–Slovenia film-room design, 1920×1080 at 25 FPS, 362 seconds of film and a ten-second reviewed-statistics slate. The adjacent player shooting CSV and reviewed-versus-official CSV distinguish reviewed results from autonomous model predictions. The original low-frame-rate diagnostic videos remain available as development baselines.
+The latest video-only possession/dribble sample is `outputs/france-canada/control_v1/presentation/France Canada - Possession and Dribbles.mp4`. It retains the film-room UI and adds current control, observed control time, 11 detected dribble cycles and 32 possible bounces. Control coverage is only 21.9% of eligible live view; full possession percentages are suppressed. All detected dribble player identities remain unresolved. These are partial estimates, not complete player totals. See [possession/dribble logic, limitations and reproduction](docs/possession-dribbles.md). Thirty tests cover the combined pipeline; they do not establish event accuracy.
+
+The earlier reference-assisted client video is `outputs/france-canada/presentation_v3/France Canada - Michael Sample.mp4`: the accepted Serbia–Slovenia film-room design, 1920×1080 at 25 FPS, 362 seconds of film and a ten-second reviewed-statistics slate. The adjacent player shooting CSV and reviewed-versus-official CSV distinguish reviewed results from autonomous model predictions. The original low-frame-rate diagnostic videos remain available as development baselines.
 
 `outputs/france-canada/France Canada - Review Summary.html` records the earlier initial audit, raw comparison status and Word draft. See `docs/round-findings.md` for the current feasibility assessment. This is still an excerpt evaluation, not a completed full-game automatic statistical service.
 
