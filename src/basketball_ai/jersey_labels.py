@@ -12,6 +12,7 @@ def label_intervals(observations, window=2.0, minimum=3):
             box
             and len(digits) == 1
             and (box[2] - box[0]) / max(1, box[3] - box[1]) > 0.68
+            and not row.get("existing_reviewed_identity_context")
         ):
             # A wide number crop read as one digit can be a truncated 14/24/79.
             # Reject it rather than manufacture certainty from repeated errors.

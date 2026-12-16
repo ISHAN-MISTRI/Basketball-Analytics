@@ -3,6 +3,20 @@ from basketball_ai.jersey_labels import label_intervals
 
 
 class JerseyLabelTests(unittest.TestCase):
+    def test_repeated_wide_digit_with_existing_review_context_is_display_only(self):
+        rows = [
+            dict(
+                t=t,
+                track_id="S1-T1",
+                player_id="CAN:2",
+                confidence=0.99,
+                number_box=[0, 0, 28, 30],
+                existing_reviewed_identity_context=True,
+            )
+            for t in [1, 1.34, 1.67]
+        ]
+        self.assertTrue(label_intervals(rows))
+
     def test_wide_crop_read_as_one_digit_abstains(self):
         rows = [
             dict(

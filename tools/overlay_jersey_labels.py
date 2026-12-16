@@ -18,6 +18,7 @@ def main():
     p = argparse.ArgumentParser()
     for k in ["video", "labels", "tracks", "reviewed", "roster", "output"]:
         p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--prepare-only", action="store_true")
     a = p.parse_args()
     if a.output.exists():
         raise FileExistsError(a.output)
@@ -116,6 +117,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         json.dumps({"subtitle_events": len(lines), "players": sorted(named)}),
         flush=True,
     )
+    if a.prepare_only:
+        return
     # Relative subtitle filename avoids Windows drive-colon filter escaping.
     subprocess.run(
         [
