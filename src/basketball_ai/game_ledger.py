@@ -90,6 +90,8 @@ def aggregate_game(
             for t, active in lineups.items():
                 for player in active:
                     pm[player] += e["shot_value"] * (1 if t == team else -1)
+    if lineup_complete and any(len(v) != 5 for v in lineups.values()):
+        raise ValueError("Complete lineups are required")
     result = aggregate_events(selected)
     rows = []
     complete = set(complete_metrics)

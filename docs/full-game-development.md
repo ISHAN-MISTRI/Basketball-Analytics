@@ -1,5 +1,7 @@
 # Full-game statistics and training: implementation versus evidence
 
+**Superseded scope, 17 December 2026:** the user requested a four–five-minute demonstration instead. Full-recording jobs were cancelled. Use [the five-minute architecture](clip-demo-architecture.md) for the active plan; the acquisition notes below describe the earlier approach.
+
 The requested final deliverable is not yet complete. The current accepted presentation remains unchanged. This phase adds the full-stat ledger engine, real acquisition/inference jobs, and a supervised-training workflow; it does not convert reference totals or unknown observations into AI detections.
 
 ## Full-stat ledger
