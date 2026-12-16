@@ -3,6 +3,25 @@
 from collections import Counter, defaultdict
 
 
+def unique_number_owner(frame, box, team, uniforms):
+    if frame["mode"] != "wide":
+        return None
+    cx = (box[0] + box[2]) / 2
+    cy = (box[1] + box[3]) / 2
+    owners = []
+    for person in frame["players"]:
+        b = person["box"]
+        h = b[3] - b[1]
+        if (
+            person["source"] == "detected"
+            and b[0] < cx < b[2]
+            and b[1] + 0.18 * h < cy < b[1] + 0.62 * h
+            and uniforms.get(person["track_id"]) in (None, team)
+        ):
+            owners.append(person)
+    return owners[0] if len(owners) == 1 else None
+
+
 def label_intervals(observations, window=2.0, minimum=3):
     by_track = defaultdict(list)
     for row in observations:

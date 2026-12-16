@@ -8,7 +8,7 @@ from pathlib import Path
 from overlay_jersey_labels import ass_time
 
 
-def header_lines(state):
+def header_lines(state, names=None):
     c = state["cumulative"]
     valid = (
         state["status"] in ("supported", "trajectory_supported")
@@ -17,7 +17,12 @@ def header_lines(state):
     if state["clock_state"] == "clock_stopped":
         who = "Clock stopped - not timed"
     elif valid and state["team"]:
-        who = f"{state['team']} control - player ?"
+        identity = (names or {}).get(state.get("player_id"))
+        who = (
+            f"{state['team']} #{identity['jersey']} {identity['name']}"
+            if identity
+            else f"{state['team']} control - player ?"
+        )
     elif state["team"] and state["clock_state"] == "running_clock":
         who = f"{state['team']} control ? - estimated"
     else:
@@ -43,12 +48,18 @@ def main():
     for k in ["video", "control", "output"]:
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--extra-ass", type=Path)
+    p.add_argument("--roster", type=Path)
     p.add_argument("--prepare-only", action="store_true")
     a = p.parse_args()
     if a.output.exists():
         raise FileExistsError(a.output)
     a.output.parent.mkdir(parents=True, exist_ok=True)
     control = json.loads(a.control.read_text())
+    names = (
+        {r["player_id"]: r for r in json.loads(a.roster.read_text())}
+        if a.roster
+        else None
+    )
     frames = control["frames"]
     assert control.get("sample_fps") == 15 and frames[-1]["t"] < 362
     ass = """[Script Info]
@@ -72,7 +83,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     start = None
     intervals = []
     for f in frames:
-        text = header_lines(f)
+        text = header_lines(f, names)
         if text != previous:
             if previous is not None:
                 intervals.append((start, f["t"], previous))
@@ -117,6 +128,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         "display_change_intervals": len(intervals),
         "lossless": True,
     }
+    if a.roster:
+        manifest["controller_name_roster_sha256"] = sha(a.roster)
     a.output.with_suffix(".manifest.json").write_text(json.dumps(manifest, indent=2))
     print(json.dumps(manifest), flush=True)
     if a.prepare_only:

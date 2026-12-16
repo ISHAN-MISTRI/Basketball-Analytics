@@ -7,6 +7,13 @@ from supplement_display_jerseys import supplement
 
 
 class ControlHeaderTests(unittest.TestCase):
+    def test_supported_identity_uses_roster_name_without_changing_counts(self):
+        s = self.state()
+        s["player_id"] = "FRA:14"
+        names = {"FRA:14": dict(jersey="14", name="Nathan Soliman")}
+        self.assertEqual(header_lines(s, names)[0][1], "FRA #14 Nathan Soliman")
+        self.assertEqual(header_lines(s, names)[1], header_lines(s)[1])
+
     def test_review_context_requires_same_local_track_identity_and_time(self):
         obs = [
             dict(t=5, track_id="S1-T1", player_id="CAN:2", confidence=0.99),
