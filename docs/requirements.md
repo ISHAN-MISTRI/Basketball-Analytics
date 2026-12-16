@@ -21,6 +21,12 @@ This round has a 10-hour ceiling for work, not a promise of a complete automatic
 
 ## Evaluation rules
 
+### Current client-demo boundary
+
+The accepted UI and player labels are a review-assisted display, with approximate reviewed shot zones. Possession/dribble cards read a separate frozen video-inference ledger. Improving these cards must not modify shooting attribution, names, court calibration or report facts. Keep `automatic`, reviewed and official values separate even when manually corrected events are used for a demonstration. A smaller unknown count is an improvement only when supported by evidence; it is not an accuracy score.
+
+The immediate dependency order for Michael's full list is: (1) evaluate ball/control/jersey identity on labelled held-out possessions; (2) complete an attributed shot ledger, including free throws, to derive PTS, makes/attempts and all shooting percentages; (3) validate miss-to-rebound and pass-to-score sequences for OREB/DREB/REB and assists; (4) evaluate turnover/steal/block candidates with scorer review; (5) reconcile complete lineup/substitution intervals and the scoring timeline before computing plus/minus; (6) derive EFF only when all required inputs are present. Fouls and substitutions omitted by the broadcast can require an official feed or explicit review. Clock/period/score OCR and video/game-clock event timestamps must remain independently validated throughout. No pending category should be populated merely to make the demo appear complete.
+
 - Full-game official totals are compared only with a full-game prediction ledger. Excerpts use independently annotated events for the exact same half-open interval.
 - Freeze raw model proposals before loading official scoring references into the evaluation/review stage.
 - Keep raw AI, human-reviewed events and official reference in different files with provenance.

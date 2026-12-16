@@ -128,7 +128,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             "-loglevel",
             "error",
             "-threads",
-            "2",
+            "8",
             "-i",
             str(a.video.resolve()),
             "-vf",

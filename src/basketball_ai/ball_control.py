@@ -248,6 +248,87 @@ def relative_ball(sample, track_id):
     return (y - b[1]) / h
 
 
+def bridge_observed_control(samples, states):
+    """Resolve short hand-contact gaps only with continuous observed ball evidence.
+
+    This is an offline temporal inference between supported endpoints, not an
+    invented ball path or an assignment across a pass, camera cut or occlusion.
+    """
+    supported = [i for i, s in enumerate(states) if s["status"] == "supported"]
+    for left, right in zip(supported, supported[1:]):
+        a, b = states[left], states[right]
+        if (
+            right - left < 2
+            or b["t"] - a["t"] > 0.8
+            or a["track_id"] != b["track_id"]
+            or a["team"] != b["team"]
+            or a["scene"] != b["scene"]
+        ):
+            continue
+        segment = samples[left : right + 1]
+        tid = a["track_id"]
+        if any(
+            s["mode"] != "wide"
+            or s["scene"] != a["scene"]
+            or states[left + j]["clock_state"] != "running_clock"
+            for j, s in enumerate(segment)
+        ):
+            continue
+        relative = [relative_ball(s, tid) for s in segment]
+        if any(v is None or not 0.2 <= v <= 1.15 for v in relative):
+            continue
+        if any(abs(x - y) > 0.4 for x, y in zip(relative, relative[1:])):
+            continue
+        if sum(s["ball"]["status"] == "detected" for s in segment) < max(
+            3, len(segment) * 0.7
+        ):
+            continue
+        if any(
+            s["contacts"]
+            and (
+                s["contacts"][0]["track_id"] != tid
+                or len(s["contacts"]) > 1
+                and s["contacts"][0]["score"] - s["contacts"][1]["score"] < 0.12
+            )
+            for s in segment
+        ):
+            continue
+        for st in states[left + 1 : right]:
+            st.update(
+                status="trajectory_supported",
+                reason="continuous_observed_ball_between_same_controller_contacts",
+                team=a["team"],
+                track_id=tid,
+                player_id=a["player_id"] if a["player_id"] == b["player_id"] else None,
+            )
+    return states
+
+
+def stabilize_uniform_teams(samples, radius=0.4):
+    """Fill unclear torso colours only from strong same-scene local consensus."""
+    votes = defaultdict(list)
+    for s in samples:
+        for p in s["players"]:
+            if p.get("team") in ("CAN", "FRA"):
+                votes[(s["scene"], p["track_id"])].append((s["t"], p["team"]))
+    for s in samples:
+        for p in s["players"]:
+            if p.get("team") is not None:
+                continue
+            rows = [
+                team
+                for t, team in votes[(s["scene"], p["track_id"])]
+                if abs(t - s["t"]) <= radius
+            ]
+            if len(rows) < 5:
+                continue
+            team, n = Counter(rows).most_common(1)[0]
+            if n / len(rows) >= 0.9:
+                p["team"] = team
+                p["team_evidence"] = "same_scene_torso_colour_consensus"
+    return samples
+
+
 def detect_dribbles(samples, scoreboard, observations):
     """Count bounded down/floor/up cycles, requiring control on both sides.
 

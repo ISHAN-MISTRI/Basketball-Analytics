@@ -8,6 +8,8 @@ from basketball_ai.ball_control import (
     infer_possession,
     detect_dribbles,
     finalize_control,
+    bridge_observed_control,
+    stabilize_uniform_teams,
 )
 from basketball_ai.scoreboard import validate_scoreboard
 
@@ -16,6 +18,7 @@ def main():
     p = argparse.ArgumentParser()
     for k in ["tracks", "ball", "scoreboard", "roster", "output"]:
         p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--temporal-control", action="store_true")
     a = p.parse_args()
     paths = {k: getattr(a, k) for k in ["tracks", "ball", "scoreboard", "roster"]}
     if any(
@@ -45,11 +48,21 @@ def main():
                 person["team"] = uniform[person["track_id"]]
         f["contacts"] = control_candidates(f, b, b["handler_boxes"])
         samples.append(f)
+    if a.temporal_control:
+        stabilize_uniform_teams(samples)
+        for f in samples:
+            f["contacts"] = control_candidates(f, f["ball"], f["ball"]["handler_boxes"])
     scoreboard = validate_scoreboard(json.loads(a.scoreboard.read_text()))
     obs = tracks["identity_observations"]
     states = infer_possession(samples, scoreboard, obs)
+    if a.temporal_control:
+        bridge_observed_control(samples, states)
     events = detect_dribbles(samples, scoreboard, obs)
     result = finalize_control(samples, states, events, roster)
+    if a.temporal_control:
+        result["temporal_control"] = (
+            "Same-scene torso colour consensus and observed-ball controller contact bridges; no missing ball coordinates filled"
+        )
     result["input_manifest"] = {
         k: {"file": v.name, "sha256": hashlib.sha256(v.read_bytes()).hexdigest()}
         for k, v in paths.items()
