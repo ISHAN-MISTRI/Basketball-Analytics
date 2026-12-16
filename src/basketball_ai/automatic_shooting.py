@@ -7,6 +7,7 @@ Unknown identity, outcome and shot value are retained rather than repaired.
 from collections import Counter, defaultdict
 import bisect
 import numpy as np
+from .temporal_evidence import independent_identity, tracked_identity
 
 
 def identity_at(observations, track_id, t, team=None, window=1.5):
@@ -131,6 +132,28 @@ def aggregate_predictions(events, roster):
     return rows
 
 
+def scoreboard_options(events, change, assigned, conservative=False):
+    options = [
+        e
+        for e in events
+        if (e["team"] == change["team"] or conservative and e["team"] is None)
+        and change["start"] - 8 <= e["end_s"] <= change["end"]
+        and 0 <= change["end"] - e["end_s"] <= 12
+        and e["id"] not in assigned
+    ]
+    options.sort(key=lambda e: -e["end_s"])
+    if len(options) > 1 and options[0]["end_s"] - options[1]["end_s"] >= 2:
+        options = options[:1]
+    if conservative and len(options) == 1:
+        chosen = options[0]
+        # A later unresolved-team attempt is a genuine competing explanation
+        # for the displayed score, rather than permission to credit an earlier
+        # named shooter. Value conflicts remain unresolved as well.
+        if chosen["shot_value"] is not None and chosen["shot_value"] != change["value"]:
+            return []
+    return options
+
+
 def predict_shooting(
     records,
     tracks,
@@ -141,10 +164,14 @@ def predict_shooting(
     proposals,
     roster,
     causal_release=False,
+    temporal_evidence=False,
+    track_consensus=False,
+    event_ownership=False,
 ):
     frames = tracks["frames"]
     times = [f["t"] for f in frames]
     ct = [f["t"] for f in court]
+    clip_end = times[-1] + (times[-1] - times[-2] if len(times) > 1 else 1 / 6)
     obs = defaultdict(list)
     for r in observations:
         obs[r["track_id"]].append(r)
@@ -155,6 +182,8 @@ def predict_shooting(
         named = set()
         for p in f["players"]:
             ident = identity_at(obs, p["track_id"], f["t"], p["team"])
+            if ident is None and temporal_evidence:
+                ident = independent_identity(obs, p["track_id"], f["t"], p["team"])
             if ident and ident["player_id"] not in named:
                 identity_intervals.append(
                     {
@@ -194,7 +223,7 @@ def predict_shooting(
         ]
         first = max(0, bisect.bisect_left(times, start - 3))
         last = min(len(frames), bisect.bisect_right(times, end + 1))
-        approach, basket_hits, contacts = [], [], []
+        approach, basket_hits, contacts, flight_trace = [], [], [], []
         for i in range(first, last):
             f, ball = frames[i], balls[i]
             if f["mode"] == "closeup":
@@ -207,6 +236,8 @@ def predict_shooting(
                     rp = (np.array(rim[:2]) + rim[2:]) / 2
                     rw = max(20, rim[2] - rim[0])
                     rel = (bp - rp) / rw
+                    if (ball.get("temporal_support_frames") or 0) >= 4:
+                        flight_trace.append((f["t"], float(np.linalg.norm(rel))))
                     if abs(rel[0]) < 1.25 and -0.95 < rel[1] < 0.8:
                         approach.append(
                             {
@@ -315,7 +346,23 @@ def predict_shooting(
             np.ptp([p[1] for t, p in raw_trace]) > 0.35
             or np.ptp([p[0] for t, p in raw_trace]) > 0.5
         )
-        enough_rim = len({a["t"] for a in approach}) >= 2 or raw_motion
+        if event_ownership:
+            # The three-second release search can include the preceding miss.
+            # Its rim contact must not become this putback's arrival/outcome.
+            approach = [a for a in approach if a["t"] >= start - 0.35]
+            basket_hits = [t for t in basket_hits if t >= start - 0.35]
+        flight_supported = (
+            temporal_evidence
+            and any(
+                0.1 <= tb - ta <= 1 and da - db > 0.5 and db < 2
+                for ta, da in flight_trace
+                for tb, db in flight_trace
+            )
+            and bool(actions)
+        )
+        enough_rim = (
+            len({a["t"] for a in approach}) >= 2 or raw_motion or flight_supported
+        )
         pose_conf = max([c["confidence"] for c in actions], default=0)
         strong_pose = pose_conf >= 0.6
         arrival = None
@@ -346,8 +393,66 @@ def predict_shooting(
                 }
             )
             continue
+        free_throw_contact = None
+        if event_ownership:
+            context = [
+                s for s in supported if start - 5 <= s["video_time_s"] <= end + 3
+            ]
+            paused = (
+                len(context) >= 2
+                and context[-1]["video_time_s"] - context[0]["video_time_s"] >= 3
+                and len({s["clock"] for s in context}) == 1
+            )
+            ft_options = []
+            if paused:
+                for c in contacts:
+                    cal = court[max(0, bisect.bisect_right(ct, c["t"]) - 1)]
+                    if (
+                        cal["H"] is None
+                        or cal["scene"] != c["scene"]
+                        or abs(cal["t"] - c["t"]) > 0.5
+                    ):
+                        continue
+                    box = c["person"]["box"]
+                    foot = projected([(box[0] + box[2]) / 2, box[3]], cal["H"])
+                    if foot is None:
+                        continue
+                    distance = min(
+                        np.linalg.norm(foot - [5.8, 7.5]),
+                        np.linalg.norm(foot - [22.2, 7.5]),
+                    )
+                    if distance < 1.1:
+                        ft_options.append((c["score"] - distance, c))
+            if ft_options:
+                ft_options.sort(key=lambda item: -item[0])
+                if len(ft_options) == 1 or all(
+                    c["person"]["track_id"] == ft_options[0][1]["person"]["track_id"]
+                    or ft_options[0][0] - score > 0.3
+                    for score, c in ft_options[1:]
+                ):
+                    free_throw_contact = ft_options[0][1]
         if any(c["launch"] for c in contacts):
-            contacts = [c for c in contacts if c["launch"]]
+            launching = [c for c in contacts if c["launch"]]
+            if not event_ownership:
+                contacts = launching
+        if event_ownership and arrival is not None:
+            action_tracks = {
+                c.get("track_id")
+                for c in actions
+                if c["type"] == "shooting_action_pose"
+                and c["confidence"] >= 0.6
+                and arrival - 2.5 <= c["t"] <= arrival + 0.1
+            }
+            action_contacts = [
+                c
+                for c in contacts
+                if c["person"]["track_id"] in action_tracks
+                and arrival - 2.5 <= c["t"] <= arrival + 0.1
+            ]
+            if action_contacts:
+                contacts = action_contacts
+            elif any(c["launch"] for c in contacts):
+                contacts = [c for c in contacts if c["launch"]]
         contacts.sort(key=lambda c: -c["score"])
         selected = contacts[0] if contacts else None
         # Ambiguous overlapping upper bodies must not acquire an arbitrary scorer.
@@ -376,7 +481,31 @@ def predict_shooting(
                 (p for p in frames[wi]["players"] if p["track_id"] == wc["track_id"]),
                 None,
             )
-        if wrist_person:
+        # A pose cue must not override an observed launch by another player.
+        if (
+            temporal_evidence
+            and selected
+            and selected["launch"]
+            and wrist_person
+            and wrist_person["track_id"] != selected["person"]["track_id"]
+        ):
+            wrist_person = None
+        if event_ownership and wrist_person and selected:
+            action_actors = {
+                c.get("track_id")
+                for c in actions
+                if c["type"] == "shooting_action_pose" and c["confidence"] >= 0.6
+            }
+            if (
+                selected["person"]["track_id"] in action_actors
+                and wrist_person["track_id"] not in action_actors
+            ):
+                wrist_person = None
+        if free_throw_contact:
+            person = free_throw_contact["person"]
+            release = free_throw_contact["t"]
+            shooter_method = "stationary_clock_free_throw_line_and_ball_contact"
+        elif wrist_person:
             person = wrist_person
             release = wc["t"]
             shooter_method = "neural_wrist_ball_release"
@@ -414,6 +543,26 @@ def predict_shooting(
                 if n >= 3 and n / sum(nearby_teams.values()) >= 0.8:
                     team = proposed
         ident = identity_at(obs, person["track_id"], release, team) if person else None
+        if ident is None and person and temporal_evidence:
+            ident = independent_identity(obs, person["track_id"], release, team)
+            if ident is None:
+                # Repeated number-crop fabric/OCR evidence may resolve an
+                # incorrect loose-box colour label; no roster number is forced.
+                ident = independent_identity(obs, person["track_id"], release)
+        if person and track_consensus:
+            linked = tracked_identity(obs, frames, person["track_id"], release)
+            if linked:
+                if ident is None or ident["player_id"] == linked["player_id"]:
+                    ident = linked
+                elif (
+                    ident["player_id"].split(":")[0]
+                    == linked["player_id"].split(":")[0]
+                    and ident["player_id"].split(":")[1]
+                    in linked["player_id"].split(":")[1]
+                ):
+                    ident = linked
+                else:
+                    ident = None
         pid = ident["player_id"] if ident else None
         if pid:
             team = pid.split(":")[0]
@@ -452,6 +601,7 @@ def predict_shooting(
             "identity": ident,
             "value_source": value_source,
             "outcome_source": None,
+            "coherent_airborne_shot_support": bool(flight_supported),
         }
         events.append(
             {
@@ -462,7 +612,7 @@ def predict_shooting(
                 "video_time_s": round(release, 5),
                 "start_s": start,
                 "end_s": end,
-                "confirmed_after_s": min(361.99, end + 10),
+                "confirmed_after_s": min(clip_end - 0.01, end + 10),
                 "track_id": person["track_id"] if person else None,
                 "player_id": pid,
                 "team": team,
@@ -497,19 +647,16 @@ def predict_shooting(
     # delta never supplies a scorer, and cannot turn an unknown team into a name.
     assigned = set()
     for change in changes:
-        options = [
-            e
-            for e in events
-            if e["team"] == change["team"]
-            and change["start"] - 8 <= e["end_s"] <= change["end"]
-            and 0 <= change["end"] - e["end_s"] <= 12
-            and e["id"] not in assigned
-        ]
-        options.sort(key=lambda e: -e["end_s"])
-        if len(options) > 1 and options[0]["end_s"] - options[1]["end_s"] >= 2:
-            options = options[:1]
+        options = scoreboard_options(
+            events, change, assigned, conservative=event_ownership
+        )
         if len(options) == 1:
             e = options[0]
+            if e["team"] is None and event_ownership:
+                e["team"] = change["team"]
+                e["evidence"][
+                    "team_source"
+                ] = "unique_video_scoreboard_change_no_player_inferred"
             e["made"] = True
             e["shot_value"] = change["value"]
             e["confirmed_after_s"] = change["end"]
@@ -535,7 +682,13 @@ def predict_shooting(
             for a in trace
             for b in trace
         )
-        if e["evidence"]["ball_in_basket_frames"] >= 2 and traverses:
+        crossing_support = len({p["t"] for p in trace if abs(p["rel"][0]) < 0.45}) >= 3
+        if traverses and (
+            e["evidence"]["ball_in_basket_frames"] >= 2
+            or temporal_evidence
+            and crossing_support
+            and e["evidence"]["ball_in_basket_frames"] >= 1
+        ):
             e["made"] = True
             e["evidence"]["outcome_source"] = "basket_class_and_downward_rim_crossing"
             continue
@@ -586,7 +739,7 @@ def predict_shooting(
         "rejected": rejected,
         "identity_intervals": identity_intervals,
         "player_counts": aggregate_predictions(events, roster),
-        "scope": {"clip_start_s": 0, "clip_end_s": 362, "quarter": 1},
+        "scope": {"clip_start_s": 0, "clip_end_s": round(clip_end, 4), "quarter": 1},
         "limitations": [
             "Development excerpt, not a held-out accuracy benchmark",
             "Court geometry uses manually selected floor anchors; shot decisions do not use official data",
@@ -594,4 +747,7 @@ def predict_shooting(
             "Counts cover detected events only, not certified full totals",
         ],
         **({"causal_release_gate": True} if causal_release else {}),
+        **({"temporal_evidence_gate": True} if temporal_evidence else {}),
+        **({"visible_track_identity_gate": True} if track_consensus else {}),
+        **({"event_ownership_gate": True} if event_ownership else {}),
     }

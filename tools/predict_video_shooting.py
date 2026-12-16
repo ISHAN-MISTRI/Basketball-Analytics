@@ -20,6 +20,9 @@ def main():
     ]:
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--causal-release", action="store_true")
+    p.add_argument("--temporal-evidence", action="store_true")
+    p.add_argument("--track-consensus", action="store_true")
+    p.add_argument("--event-ownership", action="store_true")
     a = p.parse_args()
     inputs = {
         k: getattr(a, k)
@@ -59,6 +62,9 @@ def main():
         proposals,
         roster,
         causal_release=a.causal_release,
+        temporal_evidence=a.temporal_evidence,
+        track_consensus=a.track_consensus,
+        event_ownership=a.event_ownership,
     )
     result["input_manifest"] = {
         k: {"file": v.name, "sha256": hashlib.sha256(v.read_bytes()).hexdigest()}

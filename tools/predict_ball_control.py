@@ -1,6 +1,7 @@
 """Frozen video-only possession and dribble estimates, without reference inputs."""
 
 import argparse, csv, json, hashlib
+from collections import defaultdict
 from pathlib import Path
 from basketball_ai.ball_control import (
     sample_players,
@@ -12,6 +13,7 @@ from basketball_ai.ball_control import (
     stabilize_uniform_teams,
 )
 from basketball_ai.scoreboard import validate_scoreboard
+from basketball_ai.temporal_evidence import tracked_identity
 
 
 def main():
@@ -19,6 +21,7 @@ def main():
     for k in ["tracks", "ball", "scoreboard", "roster", "output"]:
         p.add_argument("--" + k, type=Path, required=True)
     p.add_argument("--temporal-control", action="store_true")
+    p.add_argument("--track-consensus", action="store_true")
     a = p.parse_args()
     paths = {k: getattr(a, k) for k in ["tracks", "ball", "scoreboard", "roster"]}
     if any(
@@ -58,6 +61,20 @@ def main():
     if a.temporal_control:
         bridge_observed_control(samples, states)
     events = detect_dribbles(samples, scoreboard, obs)
+    if a.track_consensus:
+        by_track = defaultdict(list)
+        for row in obs:
+            by_track[row["track_id"]].append(row)
+        for row in states + events:
+            if row.get("player_id") or not row.get("track_id"):
+                continue
+            t = row.get("video_time_s", row.get("t"))
+            ident = tracked_identity(
+                by_track, frames, row["track_id"], t, row.get("team")
+            )
+            if ident:
+                row["player_id"] = ident["player_id"]
+                row["identity_evidence"] = ident
     result = finalize_control(samples, states, events, roster)
     if a.temporal_control:
         result["temporal_control"] = (
@@ -68,7 +85,9 @@ def main():
         for k, v in paths.items()
     }
     result["sample_fps"] = ball["sample_fps"]
-    result["scope"] = {"clip_start_s": 0, "clip_end_s": 362, "quarter": 1}
+    end_s = round(ball["frames"][-1]["t"] + 1 / ball["sample_fps"], 5)
+    result["scope"] = {"clip_start_s": 0, "clip_end_s": end_s, "quarter": 1}
+    result["visible_track_identity_gate"] = a.track_consensus
     result["summary"]["unidentified_detected_dribbles"] = sum(
         e["status"] == "detected" and not e["player_id"] for e in events
     )
@@ -85,9 +104,16 @@ def main():
         if not rows:
             return
         with (a.output / name).open("w", newline="", encoding="utf-8-sig") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            fields = list(dict.fromkeys(key for row in rows for key in row))
+            w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()
-            w.writerows(rows)
+            w.writerows(
+                {
+                    k: json.dumps(v) if isinstance(v, (dict, list)) else v
+                    for k, v in row.items()
+                }
+                for row in rows
+            )
 
     event_rows = [
         {**e, "uncertainty_reasons": "; ".join(e["uncertainty_reasons"])}
@@ -97,7 +123,7 @@ def main():
     write_csv("AI Player Dribble Counts.csv", result["player_dribbles"])
     intervals = []
     for i, s in enumerate(states):
-        end = states[i + 1]["t"] if i + 1 < len(states) else 362.0
+        end = states[i + 1]["t"] if i + 1 < len(states) else end_s
         included = (
             s["mode"] == "wide"
             and s["clock_state"] == "running_clock"

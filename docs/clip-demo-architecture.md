@@ -4,7 +4,9 @@ Prepared 17 December 2026. Scope: decoded film interval **[0,300) seconds**, not
 
 The achievable deliverable is a five-minute film-room demonstration, a per-player CSV, timestamped event ledger, six-section scouting notes and an error comparison for that same interval. Every requested statistical category has a calculation/review path. **Automatic detection of every category and 90% accuracy are not achieved.** A realistic meeting should distinguish those two facts.
 
-### Measured checkpoint for this exact clip
+The [17 December refinement checkpoint](clip-refinement-2026-12-17.md) records the subsequent improvements and the latest Friday packet. The figures below retain the baseline for comparison.
+
+### Baseline checkpoint for this exact clip
 
 | Measure | Result |
 |---|---:|

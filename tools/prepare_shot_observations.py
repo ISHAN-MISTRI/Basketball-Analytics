@@ -44,6 +44,14 @@ def choose_ball(legacy, dense, t, scene, mode):
             and (dense.get("confidence") or 0) > (legacy.get("confidence") or 0) + 0.1
         ):
             pick = dense
+    support = pick.get("temporal_support_frames")
+    if (
+        usable
+        and dense.get("temporal_support_frames")
+        and pick.get("point") is not None
+        and np.linalg.norm(np.array(pick["point"]) - dense["point"]) < 30
+    ):
+        support = dense["temporal_support_frames"]
     return {
         "t": t,
         "scene": scene,
@@ -52,6 +60,7 @@ def choose_ball(legacy, dense, t, scene, mode):
         "source": pick.get("source"),
         "confidence": pick.get("confidence"),
         "observation_time_s": pick.get("t", t),
+        "temporal_support_frames": support,
         "selected_from": "dense_15fps" if pick is dense else "legacy_6fps",
     }
 
