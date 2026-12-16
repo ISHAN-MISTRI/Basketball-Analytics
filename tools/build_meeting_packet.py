@@ -383,6 +383,7 @@ No timesheet, bank details, credentials, personal correspondence, model binaries
         for f in sorted(out.iterdir())
         if f.suffix in [".csv", ".docx", ".pdf", ".txt"]
     )
+    links += '<li><a href="CSV and report bundle.zip">Download CSV and report bundle ZIP</a></li>'
     rows = "".join(
         "<tr>"
         + "".join(
