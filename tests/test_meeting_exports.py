@@ -2,10 +2,39 @@ import sys, unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from build_meeting_packet import ai_box_rows, video_context_at
+from build_meeting_packet import (
+    ai_box_rows,
+    video_context_at,
+    add_reference_columns,
+    player_summary_rows,
+)
 
 
 class MeetingExportTests(unittest.TestCase):
+    def test_reference_columns_do_not_overwrite_or_fill_ai_fields(self):
+        ai = ai_box_rows([self.player()], {"CAN:1": {"detected_attempts": 0}}, [])
+        out = add_reference_columns(
+            ai,
+            {"CAN:1": {"PTS": 20}},
+            [{"team": "CAN", "jersey": "1", "official_excerpt_PTS": 4}],
+        )[0]
+        self.assertIsNone(out["PTS"])
+        self.assertEqual(out["reference_full_game_PTS"], 20)
+        self.assertEqual(out["reference_excerpt_PTS"], 4)
+        self.assertNotIn("reference_full_game_PTS", ai[0])
+
+    def test_plain_player_summary_keeps_baskets_and_points_distinct(self):
+        ai = ai_box_rows(
+            [self.player()],
+            {"CAN:1": {"PTS": 3, "FGM": 1, "FGA": 1, "3PM": 1, "detected_attempts": 1}},
+            [],
+        )
+        row = player_summary_rows(ai, [{"id": "s1", "player_id": "CAN:1"}], [])[0]
+        self.assertEqual(row["Points"], 3)
+        self.assertEqual(row["Baskets made (FGM)"], 1)
+        self.assertEqual(row["Shot event IDs"], "s1")
+        self.assertIsNone(row["Deflections"])
+
     def test_video_clock_estimate_does_not_interpolate_score(self):
         rows = [
             dict(

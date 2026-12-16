@@ -97,6 +97,76 @@ def write_csv(path, rows):
         w.writerows(rows)
 
 
+def add_reference_columns(ai_rows, official, excerpt_comparison):
+    excerpt = {f"{r['team']}:{r['jersey']}": r for r in excerpt_comparison}
+    result = []
+    for source in ai_rows:
+        row = dict(source)
+        pid = row["player_id"]
+        row.update(
+            {
+                f"reference_excerpt_{k}": excerpt.get(pid, {}).get(
+                    "official_excerpt_" + k
+                )
+                for k in FIELDS
+            }
+        )
+        row.update(
+            {f"reference_full_game_{k}": official.get(pid, {}).get(k) for k in FIELDS}
+        )
+        row["reference_scope_note"] = (
+            "Reference columns are separate from AI detections; full-game values cannot be compared directly with excerpt counts"
+        )
+        result.append(row)
+    return result
+
+
+def player_summary_rows(ai_rows, shots, dribbles):
+    rows = []
+    for p in ai_rows:
+        pid = p["player_id"]
+        rows.append(
+            {
+                "Player": p["name"],
+                "Team": p["team"],
+                "Jersey": p["jersey"],
+                "Points": p["PTS"],
+                "Baskets made (FGM)": p["FGM"],
+                "Field goal attempts": p["FGA"],
+                "Two pointers made": p["2PM"],
+                "Two pointers attempted": p["2PA"],
+                "Three pointers made": p["3PM"],
+                "Three pointers attempted": p["3PA"],
+                "Free throws made": p["FTM"],
+                "Free throws attempted": p["FTA"],
+                "Dribbles detected": p["AI_detected_dribbles"],
+                "Possible bounces": p["AI_possible_bounces"],
+                "Offensive rebounds": p["OREB"],
+                "Defensive rebounds": p["DREB"],
+                "Total rebounds": p["REB"],
+                "Assists": p["AST"],
+                "Turnovers": p["TO"],
+                "Steals": p["STL"],
+                "Blocks": p["BLK"],
+                "Deflections": None,
+                "Personal fouls": p["PF"],
+                "Plus minus": p["+/-"],
+                "Efficiency": p["EFF"],
+                "Shot event IDs": "; ".join(
+                    e["id"] for e in shots if e.get("player_id") == pid
+                ),
+                "Dribble event IDs": "; ".join(
+                    e["id"]
+                    for e in dribbles
+                    if e.get("player_id") == pid and e["status"] == "detected"
+                ),
+                "Scope": p["scope"],
+                "Count status": p["status"],
+            }
+        )
+    return rows
+
+
 def main():
     a = argparse.ArgumentParser()
     for k in ["data", "outputs", "control", "video", "packet"]:
@@ -128,7 +198,14 @@ def main():
         "players"
     ]
     ai = ai_box_rows(roster, shooting["player_counts"], control["player_dribbles"])
-    write_csv(out / "AI detected box score - excerpt.csv", ai)
+    write_csv(
+        out / "AI detected box score - excerpt.csv",
+        add_reference_columns(ai, official, evaluation["player_comparison"]),
+    )
+    write_csv(
+        out / "Player box score - our detections.csv",
+        player_summary_rows(ai, shooting["events"], control["events"]),
+    )
     write_csv(
         out / "Official box score - full game reference.csv",
         [
@@ -361,6 +438,8 @@ def main():
     readme = """MEETING PACKET — likely meeting Friday, December 18, 2026
 
 This packet covers only video seconds [0,362), not a full game. Ninety percent accuracy has NOT been demonstrated. The other two matches have not been processed.
+
+Player box score - our detections.csv is the plain-language per-player output. In the technical AI box-score CSV, reference_excerpt_* and reference_full_game_* columns are reference values alongside the original unchanged AI fields; they are not predictions. Baskets made means field goals made, with free throws separate. Steals, blocks and deflections are separate defensive categories rather than an invented tackles total.
 
 Open index.html for the video and downloads. AI CSVs contain partial detected counts; blanks mean unavailable. Official full-game data and same-excerpt references are separate files. Full-game totals cannot be compared directly with an excerpt. Current dribble/controller metrics lack an exhaustive independent event reference; coverage is not accuracy.
 

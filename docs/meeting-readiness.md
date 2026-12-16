@@ -20,6 +20,8 @@ Both prediction pipelines reproduced byte-identically in an isolated stage with 
 
 Unsupported metrics are blank/pending, including unvalidated rebounds, assists, turnovers, steals, blocks, fouls, substitutions, plus/minus and EFF. The existing reports preserve their review/reference provenance. Unsupported scouting claims cannot be filled from a box score. Full-game official values are context only and must not be compared as if the excerpt were a complete game.
 
+`Player box score - our detections.csv` provides plain column names for each player's points, baskets made (FGM), shooting, dribbles, rebounds, assists, turnovers, steals, blocks and deflections, with supporting event IDs. It contains only the pipeline's partial detections; unsupported counts stay blank. For convenient review, the existing technical AI box-score CSV also appends `reference_excerpt_*` and `reference_full_game_*` columns. These never overwrite AI values and cannot be treated as one shared game scope. Basketball defensive events stay separate rather than inventing a combined "tackles" count.
+
 ## Validation gate before expanding
 
 Agree accuracy definitions and scope with Michael, including unknown/missed events and identity coverage. Label held-out possessions independently: ball/controller, each bounce, shooter, outcome and identity. Measure per-event precision/recall, joint attribution, count errors and coverage; do not average a majority of zero-stat cells into an impressive accuracy percentage. Keep a test set out of training/review. Establish reliable France–Canada performance and then use the other two matches as separate generalization tests. Do not promise all full-game deliverables or 90%+ accuracy by Friday based on this excerpt.
