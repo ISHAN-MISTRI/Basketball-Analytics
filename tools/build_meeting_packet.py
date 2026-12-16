@@ -173,9 +173,21 @@ def main():
         a.add_argument("--" + k, type=Path, required=True)
     a.add_argument("--shooting", type=Path)
     a.add_argument("--evaluation", type=Path)
+    a.add_argument("--candidate-dir", type=Path)
+    a.add_argument("--progress-csv", type=Path)
     args = a.parse_args()
     out = args.packet
     out.mkdir(parents=True, exist_ok=True)
+    if args.progress_csv:
+        shutil.copy2(
+            args.progress_csv, out / "Detection progress - before and after.csv"
+        )
+    if args.candidate_dir:
+        for name in [
+            "Missing stats - review candidates.csv",
+            "Missing stats - readiness.csv",
+        ]:
+            shutil.copy2(args.candidate_dir / name, out / name)
     roster = json.loads(
         (args.outputs / "automatic_v1/roster_identity_only.json").read_text()
     )

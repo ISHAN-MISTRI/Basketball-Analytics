@@ -132,7 +132,15 @@ def aggregate_predictions(events, roster):
 
 
 def predict_shooting(
-    records, tracks, observations, balls, scoreboard, court, proposals, roster
+    records,
+    tracks,
+    observations,
+    balls,
+    scoreboard,
+    court,
+    proposals,
+    roster,
+    causal_release=False,
 ):
     frames = tracks["frames"]
     times = [f["t"] for f in frames]
@@ -310,6 +318,21 @@ def predict_shooting(
         enough_rim = len({a["t"] for a in approach}) >= 2 or raw_motion
         pose_conf = max([c["confidence"] for c in actions], default=0)
         strong_pose = pose_conf >= 0.6
+        arrival = None
+        if causal_release:
+            if enough_rim:
+                arrival = min(
+                    [a["t"] for a in approach] or list(raw_rim_times) or [end]
+                )
+            if arrival is not None:
+                contacts = [c for c in contacts if c["t"] <= arrival + 0.10]
+                actions = [c for c in actions if c["t"] <= arrival + 0.10]
+            action_model = any(
+                c["type"] == "shooting_action_pose" and c["confidence"] >= 0.6
+                for c in actions
+            )
+            strong_pose = action_model
+            # Raised wrists on a pass/rebound cannot alone establish an attempt.
         # Do not convert every possible rim interaction into an FGA.
         if not (enough_rim or (strong_pose and (contacts or len(raw_rim_times) >= 2))):
             rejected.append(
@@ -341,6 +364,7 @@ def predict_shooting(
             if c["type"] == "wrist_ball_release"
             and c["confidence"] >= 0.5
             and 0.15 <= end - c["t"] <= 3
+            and (not causal_release or arrival is None or c["t"] <= arrival + 0.10)
         ]
         wrist_person = None
         if wrist_cues:
@@ -569,4 +593,5 @@ def predict_shooting(
             "Unidentified and unresolved events are not filled from reference",
             "Counts cover detected events only, not certified full totals",
         ],
+        **({"causal_release_gate": True} if causal_release else {}),
     }

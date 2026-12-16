@@ -19,6 +19,7 @@ def main():
         "output",
     ]:
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--causal-release", action="store_true")
     a = p.parse_args()
     inputs = {
         k: getattr(a, k)
@@ -57,6 +58,7 @@ def main():
         load("court")["frames"],
         proposals,
         roster,
+        causal_release=a.causal_release,
     )
     result["input_manifest"] = {
         k: {"file": v.name, "sha256": hashlib.sha256(v.read_bytes()).hexdigest()}

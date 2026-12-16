@@ -72,6 +72,7 @@ def main():
     for key in ["video", "detections", "tracks", "output"]:
         p.add_argument("--" + key, type=Path, required=True)
     p.add_argument("--extra", type=Path)
+    p.add_argument("--neural-appearance-fallback", action="store_true")
     a = p.parse_args()
     cv2.setNumThreads(2)
     records = list(map(json.loads, a.detections.open()))
@@ -159,8 +160,9 @@ def main():
                 and 4 < h < 85
                 and 0.45 < w / h < 2.2
                 and 150 < point[1] < 980
-            ) or not brown(img, point):
+            ):
                 continue
+            colour_ok = brown(img, point)
             near = False
             face = False
             wrist_bonus = 0.0
@@ -194,6 +196,14 @@ def main():
             )
             if face or not near and (reference is None or distance > 140):
                 continue
+            appearance_override = (
+                a.neural_appearance_fallback
+                and not colour_ok
+                and e["confidence"] >= 0.85
+                and (wrist_bonus >= 0.14 or t - last_native <= 0.14 and distance <= 40)
+            )
+            if not colour_ok and not appearance_override:
+                continue
             if distance > 160 and t - last_native < 0.14 and e["confidence"] < 0.8:
                 continue
             candidates.append(
@@ -202,7 +212,12 @@ def main():
                     point,
                     e["confidence"],
                     e["box"],
-                    e.get("source", "RFDETR_15fps_ball"),
+                    e.get("source", "RFDETR_15fps_ball")
+                    + (
+                        "_strong_neural_appearance_override"
+                        if appearance_override
+                        else ""
+                    ),
                 )
             )
         status = "unknown"
@@ -256,6 +271,7 @@ def main():
         "reads_official_statistics": False,
         "reads_reviewed_identities": False,
         "note": "Flow is bounded to 0.20s after a neural observation. No coordinate interpolation or blind motion prediction enters count evidence.",
+        "strong_neural_appearance_fallback": a.neural_appearance_fallback,
     }
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(out))
