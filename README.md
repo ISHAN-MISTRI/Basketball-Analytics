@@ -2,6 +2,8 @@
 
 Reusable, auditable video analysis for Michael's scouting workflow. Current version is a development baseline requiring human review. The earlier Serbia–Slovenia sample is preserved in its original folder.
 
+The latest **video-only automatic evaluation** is documented in [`docs/automatic-pipeline.md`](docs/automatic-pipeline.md). Its counters use uncorrected model predictions; official data enters only the separate evaluator and end comparison slates. This supersedes the reviewed-statistics presentation as an automatic-evaluation deliverable. Complete player statistics are **not yet reliable**: the frozen development run has 15 temporal matches against 18 reference attempts, nine unmatched predictions, three misses and zero events with the correct player, result and shot value together. Unknown fields remain unresolved.
+
 ## Layout
 
 - `src/basketball_ai/`: reusable inference and evidence/statistics logic.

@@ -28,5 +28,17 @@
     "gpu_tested": "NVIDIA GTX 1650 4GB"
   },
   "training_required_for_baseline": false,
-  "automatic_full_game_statistics_validated": false
+  "automatic_full_game_statistics_validated": false,
+  "pose": {
+    "engine": "Ultralytics 8.4.240",
+    "architecture": "YOLO11n-pose",
+    "filename": "yolo11n-pose.pt",
+    "bytes": 6255593,
+    "sha256": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0",
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n-pose.pt",
+    "documentation": "https://docs.ultralytics.com/models/yolo11/",
+    "license": "AGPL-3.0 per installed package metadata; commercial handoff/deployment licensing must be resolved before distribution",
+    "gpu_smoke_test": "Passed CUDA inference on GTX1650",
+    "training": "Official pretrained COCO pose checkpoint; not trained on this game"
+  }
 }

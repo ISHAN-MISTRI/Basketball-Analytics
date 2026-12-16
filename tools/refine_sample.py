@@ -1,7 +1,7 @@
 """Camera-compensated, class-agnostic tracks and bounded ball evidence.
 
-Adapted from the accepted Serbia–Slovenia continuity pipeline. Identity anchors
-are separately reviewed jersey observations, never official scoring labels.
+Adapted from the accepted Serbia–Slovenia continuity pipeline. Identity evidence
+defaults to raw OCR. Reviewed identities require an explicit separate mode.
 """
 
 import argparse, json
@@ -56,16 +56,25 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--identity-evidence", choices=["raw-ocr", "reviewed"], default="raw-ocr"
+    )
     a = p.parse_args()
     cv2.setNumThreads(2)
     a.output.mkdir(parents=True, exist_ok=True)
     raw = list(map(json.loads, (a.data / "baseline/detections.jsonl").open()))
     legacy = list(map(json.loads, (a.data / "review_v2/tracks.jsonl").open()))
     observations = json.loads((a.data / "jersey/jersey_observations.json").read_text())
-    reviews = json.loads((a.data / "verified/identity_reviews.json").read_text())
+    reviews = (
+        json.loads((a.data / "verified/identity_reviews.json").read_text())
+        if a.identity_evidence == "reviewed"
+        else None
+    )
     anchors = defaultdict(list)
     for r in observations:
-        if r["track_id"] not in reviews["accepted_tracks"]:
+        if reviews is not None and r["track_id"] not in reviews["accepted_tracks"]:
+            continue
+        if reviews is None and r["ocr_confidence"] < 0.7:
             continue
         anchors[round(r["video_time_s"], 3)].append(r)
     cap = cv2.VideoCapture(str(a.data.parents[1] / "data/france-canada/q1_opening.mp4"))
@@ -83,6 +92,7 @@ def main():
     ball_velocity = np.zeros(2)
     idvotes = defaultdict(Counter)
     anchor_times = defaultdict(list)
+    linked_ocr = []
     for index, (record, old) in enumerate(zip(raw, legacy)):
         t = record["video_time_s"]
         target = round(t * fps)
@@ -277,6 +287,14 @@ def main():
                 q = overlaps[0][1]
                 idvotes[q["track_id"]][anchor["player_id"]] += 1
                 anchor_times[q["track_id"]].append(t)
+                linked_ocr.append(
+                    {
+                        **anchor,
+                        "track_id": q["track_id"],
+                        "old_track_id": anchor["track_id"],
+                        "box_iou": overlaps[0][0],
+                    }
+                )
         balls = []
         for e in entities:
             if e["class_id"] not in [0, 1]:
@@ -385,13 +403,15 @@ def main():
                 "start_s": min(anchor_times[k]) - 0.25,
                 "end_s": max(anchor_times[k]) + 0.5,
                 "supporting_observations": n,
-                "source": "reviewed_jersey_evidence_linked_by_unique_overlap",
+                "source": a.identity_evidence + "_linked_by_unique_overlap",
             }
     (a.output / "refined_tracks.json").write_text(
         json.dumps(
             {
                 "frames": frames,
                 "identities": identities,
+                "identity_observations": linked_ocr,
+                "identity_evidence": a.identity_evidence,
                 "track_count": next_id - 1,
                 "source": "camera_compensated_colour_gated_class_agnostic_NMS",
                 "prediction_limit_s": 0.25,
@@ -402,7 +422,7 @@ def main():
         json.dumps(
             {
                 "track_count": next_id - 1,
-                "reviewed_identity_tracks": len(identities),
+                "identity_hypothesis_tracks": len(identities),
                 "named_players": len({r["player_id"] for r in identities.values()}),
             }
         )
