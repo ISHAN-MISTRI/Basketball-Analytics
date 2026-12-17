@@ -368,6 +368,15 @@ class Workspace:
                     root / "Official full-game box score - reference.csv"
                 ),
             },
+            additional_stats=dict(
+                source="official_reference_transcription",
+                scope="full_game",
+                players=csv_rows(
+                    root / "Official player additional stats - full game.csv"
+                ),
+                teams=csv_rows(root / "Official team additional stats - full game.csv"),
+                clip_counts_verified=False,
+            ),
             events={
                 "ai": shots["events"],
                 "reviewed": read_json(root / "reference_events.json")["events"],
@@ -380,7 +389,7 @@ class Workspace:
             files=self.files(project_id),
             limitations=[
                 "Automatic totals are incomplete; timing matches alone do not establish correct player statistics.",
-                "Rebounds, assists, turnovers, steals, blocks, fouls and lineup totals are not yet validated.",
+                "Automatic clip rebounds, assists, turnovers, steals, blocks, fouls and lineups remain unvalidated. Full-game reference counts are in Additional stats.",
                 "The official box score covers the full game, not only this five-minute clip.",
             ],
         )

@@ -17,6 +17,7 @@ python tools/serve_workspace.py --port 8780 --open-browser
 - Separate AI, reviewed-clip and official full-game views for the saved project. Its player table defaults to the complete reviewed shooting ledger; new uploads without a reviewed ledger default to AI. The CSV button downloads only the selected source, without merging full-game totals into clip data. The exact existing video, names, court positions and shooting display are preserved.
 - A frozen event-by-event comparison: 18 AI proposals, 14/16 timing matches, 8 correct matched shooters, 5/16 jointly correct events, four unmatched proposals. These accuracy figures have not improved merely because they are shown in a new interface.
 - All 16 retained reviewed shooting events are available, with actual roster names and timestamps. They are explicitly reviewed/reference-assisted, not silently relabelled as AI predictions.
+- **Additional stats** gives a direct view of full-game official rebounds, assists, turnovers, steals, blocks and fouls for all 24 players, with team/bench rows kept separate. CSVs and scouting reference context are described in [the additional-statistics guide](additional-reference-stats.md). Automatic clip counts for these categories remain unvalidated.
 
 ## New uploads versus the saved demonstration
 
@@ -34,7 +35,7 @@ Analysis time depends on clip length, model startup and GPU load. A five-minute 
 
 A real six-second source was uploaded through HTTP and processed into 72 model observations and a 144-frame annotated MP4, CSVs and a valid ZIP. The first verification attempt exposed a court-JSON shape mismatch; the worker was fixed and the repeat passed. That short run returned no accepted shot predictions and is a pipeline integration check, **not** evidence of good shot recall. The failed attempt is retained as an archived internal verification record.
 
-Browser checks cover the dashboard, 24 reviewed player rows, all 16 comparison rows, six scouting sections, downloads and upload form. Byte-range media requests return HTTP 206. All **108 software tests pass**. Software tests exercise CSRF/local-host checks, private-file/path guards, interval limits, duplicate roster handling, interrupted-job recovery, configured team codes and empty-roster/uncalibrated inference. Source and model hashes accompany new results. No model training or external AI API use is claimed.
+Browser checks cover the dashboard, 24 reviewed player rows, all 16 comparison rows, six scouting sections, downloads and upload form. Byte-range media requests return HTTP 206. All **111 software tests pass**. Software tests exercise CSRF/local-host checks, private-file/path guards, interval limits, duplicate roster handling, interrupted-job recovery, configured team codes and empty-roster/uncalibrated inference. Source and model hashes accompany new results. No model training or external AI API use is claimed.
 
 The server binds only to loopback. Mutating requests require its per-session token, allowed Host and same-origin checks. Uploaded names are not used as filesystem paths. Only a fixed set of assets and project-file types is served. Uploaded videos, generated jobs, models, logs and review data remain outside Git. This is a local development application, not a hardened public multi-user service.
 
