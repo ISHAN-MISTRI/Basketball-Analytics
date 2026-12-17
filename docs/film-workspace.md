@@ -14,7 +14,7 @@ python tools/serve_workspace.py --port 8780 --open-browser
 - Video uploads, configurable start/length (up to 300 seconds), local model processing, progress/logs and cancellation. Jobs queue one at a time to share the GPU.
 - Annotated video playback with byte-range seeking, downloadable MP4s and clickable shot timestamps.
 - All requested box-score columns, searchable player tables, six-section scouting evidence drafts and CSV/ZIP downloads.
-- Separate AI, reviewed-clip and official full-game views for the saved project. The exact existing video, names, court positions and shooting display are preserved.
+- Separate AI, reviewed-clip and official full-game views for the saved project. Its player table defaults to the complete reviewed shooting ledger; new uploads without a reviewed ledger default to AI. The CSV button downloads only the selected source, without merging full-game totals into clip data. The exact existing video, names, court positions and shooting display are preserved.
 - A frozen event-by-event comparison: 18 AI proposals, 14/16 timing matches, 8 correct matched shooters, 5/16 jointly correct events, four unmatched proposals. These accuracy figures have not improved merely because they are shown in a new interface.
 - All 16 retained reviewed shooting events are available, with actual roster names and timestamps. They are explicitly reviewed/reference-assisted, not silently relabelled as AI predictions.
 

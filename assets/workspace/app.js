@@ -32,7 +32,7 @@ async function openProject(id,refresh=false){
  document.querySelector('.video-footer .mini-badge').textContent=p.kind==='saved_checkpoint'?'PRESERVED FILM VIEW':'AUTOMATIC OVERLAYS';
  optionAvailable($('eventSource'),'reviewed',!!data.events?.reviewed?.length);if(changed||!data.events?.[$('eventSource').value]?.length)$('eventSource').value=data.events?.reviewed?.length?'reviewed':'ai';
  for(const name of ['ai','reviewed','official'])optionAvailable($('dataset'),name,!!data.datasets?.[name]?.length);
- if(!$('dataset').value||!data.datasets?.[$('dataset').value]?.length)$('dataset').value='ai';
+ if(changed||!$('dataset').value||!data.datasets?.[$('dataset').value]?.length)$('dataset').value=data.datasets?.reviewed?.length?'reviewed':'ai';
  drawEvents();drawStats();drawComparison();drawReports();drawFiles();
  $('limitations').replaceChildren(...(data.limitations||[]).map(text=>node('li',text)));
  const e=data.evaluation;$('accuracyTitle').textContent=e?e.temporally_matched+' of '+e.reference_attempts+' shot timings matched.':'New footage. New evidence.';
@@ -48,7 +48,9 @@ function drawEvents(){
 }
 function drawStats(){
  const mode=$('dataset').value,data=state.data,search=$('playerSearch').value.toLowerCase(),rows=(data.datasets?.[mode]||[]).filter(r=>(r.name+' '+r.team+' '+r.jersey).toLowerCase().includes(search));
- const notices={ai:'AUTOMATIC · Clip-only partial detections. Unresolved players/outcomes and missed or extra attempts affect these totals.',reviewed:'REVIEWED SHOOTING · The complete retained 16-shot ledger for this clip. Reference-assisted review; non-shooting categories were not reviewed.',official:'OFFICIAL REFERENCE · Full-game totals. These are not AI detections and cover a different interval.'};$('datasetNotice').textContent=notices[mode];
+ const notices={ai:'AUTOMATIC · Clip-only partial detections. Unresolved players/outcomes and missed or extra attempts affect these totals.',reviewed:'REVIEWED SHOOTING · Complete retained '+(data.events?.reviewed?.length||0)+'-shot ledger for this clip, including player names, makes/misses and shooting totals. Reference-assisted review; non-shooting categories were not reviewed.',official:'OFFICIAL REFERENCE · Full-game totals. These are not AI detections and cover a different interval.'};$('datasetNotice').textContent=notices[mode];
+ const csvNames={ai:['AI detected player box score.csv','AI player box score.csv'],reviewed:['Complete reviewed shooting box score.csv'],official:['Official full-game box score - reference.csv']};
+ const csvFile=(data.files||[]).find(f=>csvNames[mode]?.includes(f.name));$('statsDownload').hidden=!csvFile;if(csvFile){$('statsDownload').href=fileUrl(csvFile.name)+'?download=1';$('statsDownload').download=csvFile.name}
  $('statsHead').replaceChildren();$('statsBody').replaceChildren();const head=node('tr');for(const key of ['Player','Team','#',...data.metrics])head.append(node('th',key));$('statsHead').append(head);
  for(const r of rows){const row=node('tr');row.append(node('td',r.name),node('td',r.team),node('td',r.jersey));for(const key of data.metrics){const value=key==='DRIBBLES'?(r.DRIBBLES??r.AI_detected_dribbles):r[key];row.append(node('td',display(value,key),value===null||value===undefined||value===''?'muted-cell':''))}$('statsBody').append(row)}
  if(!rows.length){const row=node('tr'),cell=node('td','No identified player rows yet. Add a roster and inspect jersey evidence.');cell.colSpan=data.metrics.length+3;row.append(cell);$('statsBody').append(row)}
