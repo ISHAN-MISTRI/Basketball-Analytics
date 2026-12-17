@@ -32,8 +32,8 @@ async function openProject(id,refresh=false){
  $('durationTag').textContent=fmtTime(p.duration_s)+' CLIP';$('videoSource').textContent=data.video_source||'';$('videoDownload').href=url;$('videoDownload').setAttribute('download',data.video||'video.mp4');
  document.querySelector('.video-footer .mini-badge').textContent=p.kind==='saved_checkpoint'?'PRESERVED FILM VIEW':'AUTOMATIC OVERLAYS';
  optionAvailable($('eventSource'),'reviewed',!!data.events?.reviewed?.length);if(changed||!data.events?.[$('eventSource').value]?.length)$('eventSource').value=data.events?.reviewed?.length?'reviewed':'ai';
- for(const name of ['ai','reviewed','official'])optionAvailable($('dataset'),name,!!data.datasets?.[name]?.length);
- if(changed||!$('dataset').value||!data.datasets?.[$('dataset').value]?.length)$('dataset').value=data.datasets?.reviewed?.length?'reviewed':'ai';
+ for(const name of ['combined','ai','reviewed','official'])optionAvailable($('dataset'),name,!!data.datasets?.[name]?.length);
+ if(changed||!$('dataset').value||!data.datasets?.[$('dataset').value]?.length)$('dataset').value=data.datasets?.combined?.length?'combined':data.datasets?.reviewed?.length?'reviewed':'ai';
  drawEvents();drawStats();setupAdditional();drawComparison();drawReports();drawFiles();
  $('limitations').replaceChildren(...(data.limitations||[]).map(text=>node('li',text)));
  const e=data.evaluation;$('accuracyTitle').textContent=e?e.temporally_matched+' of '+e.reference_attempts+' shot timings matched.':'New footage. New evidence.';
@@ -49,12 +49,14 @@ function drawEvents(){
 }
 function drawStats(){
  const mode=$('dataset').value,data=state.data,search=$('playerSearch').value.toLowerCase(),rows=(data.datasets?.[mode]||[]).filter(r=>(r.name+' '+r.team+' '+r.jersey).toLowerCase().includes(search));
- const notices={ai:'AUTOMATIC · Clip-only partial detections. Unresolved players/outcomes and missed or extra attempts affect these totals.',reviewed:'REVIEWED SHOOTING · Complete retained '+(data.events?.reviewed?.length||0)+'-shot ledger for this clip, including player names, makes/misses and shooting totals. Reference-assisted review; non-shooting categories were not reviewed.',official:'OFFICIAL REFERENCE · Full-game totals. These are not AI detections and cover a different interval.'};$('datasetNotice').textContent=notices[mode];
- const csvNames={ai:['AI detected player box score.csv','AI player box score.csv'],reviewed:['Complete reviewed shooting box score.csv'],official:['Official full-game box score - reference.csv']};
+ const notices={combined:'COMBINED OVERVIEW · Shooting, rebounds, assists, turnovers, steals, blocks, fouls, +/− and EFF are official FULL-GAME totals. Dribbles and possible bounces are partial AI CLIP estimates. The source/scope column and CSV metadata keep those intervals separate.',ai:'AUTOMATIC · Clip-only partial detections. Unresolved players/outcomes and missed or extra attempts affect these totals.',reviewed:'REVIEWED SHOOTING · Complete retained '+(data.events?.reviewed?.length||0)+'-shot ledger for this clip, including player names, makes/misses and shooting totals. Reference-assisted review; non-shooting categories were not reviewed.',official:'OFFICIAL REFERENCE · Full-game totals. These are not AI detections and cover a different interval.'};$('datasetNotice').textContent=notices[mode];
+ if(mode==='combined'&&data.combined_boxscore?.unattributed_clip_dribbles!=null)$('datasetNotice').textContent+=' Clip dribbles: '+data.combined_boxscore.detected_clip_dribbles+' detected, '+data.combined_boxscore.attributed_clip_dribbles+' player-attributed, '+data.combined_boxscore.unattributed_clip_dribbles+' unattributed (excluded from player rows).';
+ const csvNames={combined:['All player stats - combined box score.csv'],ai:['AI detected player box score.csv','AI player box score.csv'],reviewed:['Complete reviewed shooting box score.csv'],official:['Official full-game box score - reference.csv']};
  const csvFile=(data.files||[]).find(f=>csvNames[mode]?.includes(f.name));$('statsDownload').hidden=!csvFile;if(csvFile){$('statsDownload').href=fileUrl(csvFile.name)+'?download=1';$('statsDownload').download=csvFile.name}
- $('statsHead').replaceChildren();$('statsBody').replaceChildren();const head=node('tr');for(const key of ['Player','Team','#',...data.metrics])head.append(node('th',key));$('statsHead').append(head);
- for(const r of rows){const row=node('tr');row.append(node('td',r.name),node('td',r.team),node('td',r.jersey));for(const key of data.metrics){const value=key==='DRIBBLES'?(r.DRIBBLES??r.AI_detected_dribbles):r[key];row.append(node('td',display(value,key),value===null||value===undefined||value===''?'muted-cell':''))}$('statsBody').append(row)}
- if(!rows.length){const row=node('tr'),cell=node('td','No identified player rows yet. Add a roster and inspect jersey evidence.');cell.colSpan=data.metrics.length+3;row.append(cell);$('statsBody').append(row)}
+ const combined=mode==='combined',metrics=combined?data.combined_metrics:data.metrics;
+ $('statsHead').replaceChildren();$('statsBody').replaceChildren();const head=node('tr');for(const key of ['Player','Team','#',...(combined?['Source / scope']:[]),...metrics])head.append(node('th',combined&&key==='DRIBBLES'?'DRIBBLES · clip':key==='POSSIBLE_DRIBBLES'?'Possible bounces · clip':key));$('statsHead').append(head);
+ for(const r of rows){const row=node('tr');row.append(node('td',r.name),node('td',r.team),node('td',r.jersey));if(combined)row.append(node('td',r.source_scope,'source-scope-cell'));for(const key of metrics){const value=key==='DRIBBLES'?(r.DRIBBLES??r.AI_detected_dribbles):r[key];row.append(node('td',display(value,key),value===null||value===undefined||value===''?'muted-cell':''))}$('statsBody').append(row)}
+ if(!rows.length){const row=node('tr'),cell=node('td','No identified player rows yet. Add a roster and inspect jersey evidence.');cell.colSpan=metrics.length+(combined?4:3);row.append(cell);$('statsBody').append(row)}
 }
 function drawComparison(){
  const data=state.data,e=data.evaluation;$('evaluationCards').replaceChildren();$('comparisonBody').replaceChildren();

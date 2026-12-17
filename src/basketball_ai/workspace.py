@@ -19,6 +19,7 @@ from urllib.parse import unquote, urlsplit
 import uuid
 
 from .stats import METRICS
+from .combined_boxscore import COMBINED_METRICS
 from .demo_review import calculate_review
 
 
@@ -362,12 +363,21 @@ class Workspace:
             evaluation=read_json(root / "evaluation.json")["summary"],
             comparison=csv_rows(root / "Every reviewed shot vs AI.csv"),
             datasets={
+                "combined": csv_rows(
+                    root / "All player stats - combined box score.csv"
+                ),
                 "ai": csv_rows(root / "AI detected player box score.csv"),
                 "reviewed": csv_rows(root / "Complete reviewed shooting box score.csv"),
                 "official": csv_rows(
                     root / "Official full-game box score - reference.csv"
                 ),
             },
+            combined_metrics=COMBINED_METRICS,
+            combined_boxscore=(
+                read_json(root / "combined_boxscore_manifest.json")
+                if (root / "combined_boxscore_manifest.json").exists()
+                else {}
+            ),
             additional_stats=dict(
                 source="official_reference_transcription",
                 scope="full_game",
