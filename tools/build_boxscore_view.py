@@ -75,7 +75,7 @@ def main():
     links = "".join(
         f'<li><a href="{quote(path.name)}">{html.escape(path.name)}</a></li>'
         for path in sorted(a.packet.iterdir())
-        if path.is_file() and path.suffix in {".csv", ".md", ".zip"}
+        if path.is_file() and path.suffix in {".csv", ".md", ".zip", ".docx"}
     )
     text = re.sub(r"<ul>.*?</ul>", "<ul>" + links + "</ul>", text, count=1, flags=re.S)
     page.write_text(text, encoding="utf-8")
@@ -90,6 +90,7 @@ def main():
                     ".md",
                     ".txt",
                     ".html",
+                    ".docx",
                 }:
                     archive.write(path, path.name)
     print(target)

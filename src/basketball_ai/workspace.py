@@ -405,6 +405,12 @@ class Workspace:
             control=control["summary"],
             video="demo_share.mp4",
             video_source="Accepted reviewed presentation; new automatic results are in the AI table",
+            presentation_note=(
+                "The preserved movie shows an earlier analysis: its possession/dribble counters differ from the current tables. "
+                "Its /06:02 timer and 16 FG + 2 FT footer refer to the original six-minute render. "
+                "This file and the current comparison cover 05:00: 14 reviewed field-goal attempts + 2 free throws. "
+                "Use the current tables and CSVs for the latest counts; the film, names and court are preserved."
+            ),
             files=self.files(project_id),
             limitations=[
                 "Automatic totals are incomplete; timing matches alone do not establish correct player statistics.",
