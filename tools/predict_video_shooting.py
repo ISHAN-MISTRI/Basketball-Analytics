@@ -4,6 +4,7 @@ import argparse, hashlib, json, csv
 from pathlib import Path
 from basketball_ai.automatic_shooting import predict_shooting
 from basketball_ai.scoreboard import validate_scoreboard
+from basketball_ai.shot_episodes import split_releases
 
 
 def main():
@@ -23,6 +24,9 @@ def main():
     p.add_argument("--temporal-evidence", action="store_true")
     p.add_argument("--track-consensus", action="store_true")
     p.add_argument("--event-ownership", action="store_true")
+    p.add_argument("--split-releases", action="store_true")
+    p.add_argument("--prefer-later-release", action="store_true")
+    p.add_argument("--control", type=Path)
     a = p.parse_args()
     inputs = {
         k: getattr(a, k)
@@ -36,6 +40,8 @@ def main():
             "roster",
         ]
     }
+    if a.control:
+        inputs["control"] = a.control
     forbidden = ("official", "verified", "reviewed_shots", "identity_intervals")
     if any(
         any(word in str(path).lower() for word in forbidden) for path in inputs.values()
@@ -52,6 +58,21 @@ def main():
     proposals = load("proposals")
     if proposals["reads_official_statistics"] or proposals["reads_reviewed_events"]:
         raise ValueError("Proposal provenance is not video-only")
+    if a.split_releases:
+        proposals = split_releases(proposals, validate_scoreboard(load("scoreboard")))
+    control = load("control") if a.control else None
+    if control and (
+        control.get("automatic") is not True
+        or any(
+            control.get(k) is not False
+            for k in [
+                "reads_official_statistics",
+                "reads_reviewed_events",
+                "reads_reviewed_identities",
+            ]
+        )
+    ):
+        raise ValueError("Video-derived control required")
     result = predict_shooting(
         list(map(json.loads, inputs["detections"].open())),
         tracks,
@@ -65,11 +86,15 @@ def main():
         temporal_evidence=a.temporal_evidence,
         track_consensus=a.track_consensus,
         event_ownership=a.event_ownership,
+        prefer_later_release=a.prefer_later_release,
+        control=control,
     )
     result["input_manifest"] = {
         k: {"file": v.name, "sha256": hashlib.sha256(v.read_bytes()).hexdigest()}
         for k, v in inputs.items()
     }
+    if a.split_releases:
+        result["release_split_count"] = proposals["release_split_count"]
     a.output.mkdir(parents=True, exist_ok=True)
     target = a.output / "predictions.json"
     if target.exists():

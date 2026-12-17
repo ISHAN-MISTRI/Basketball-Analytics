@@ -5,6 +5,47 @@ from basketball_ai.temporal_evidence import tracked_identity
 
 
 class EventOwnershipTests(unittest.TestCase):
+    def test_stationary_context_requires_two_independent_full_readings(self):
+        person = dict(track_id="a", team="FRA", source="detected", box=[0, 0, 100, 200])
+        frames = [
+            dict(t=i / 6, scene=1, mode="wide", players=[person]) for i in range(20)
+        ]
+        obs = {
+            "a": [
+                dict(player_id="FRA:24", video_time_s=t, ocr_confidence=c)
+                for t, c in [(0, 0.89), (0.5, 0.99)]
+            ]
+        }
+        self.assertIsNone(tracked_identity(obs, frames, "a", 3))
+        self.assertEqual(
+            tracked_identity(
+                obs,
+                frames,
+                "a",
+                3,
+                minimum=2,
+                minimum_confidence=0.85,
+                allow_truncated=True,
+            )["player_id"],
+            "FRA:24",
+        )
+
+    def test_other_team_digit_is_not_truncation_and_future_gap_not_consulted(self):
+        person = dict(track_id="a", team="CAN", source="detected", box=[0, 0, 100, 200])
+        frames = [
+            dict(t=i / 6, scene=1, mode="wide", players=[person] if i < 19 else [])
+            for i in range(20)
+        ]
+        rows = [
+            dict(player_id="CAN:24", video_time_s=t, ocr_confidence=0.99)
+            for t in [0, 0.5, 1, 1.5]
+        ]
+        self.assertEqual(
+            tracked_identity({"a": rows}, frames, "a", 3)["player_id"], "CAN:24"
+        )
+        rows.append(dict(player_id="FRA:2", video_time_s=1, ocr_confidence=0.99))
+        self.assertIsNone(tracked_identity({"a": rows}, frames, "a", 3))
+
     def test_later_unknown_shooter_blocks_credit_to_prior_named_shooter(self):
         earlier = dict(id="prior", end_s=10, team="CAN", shot_value=2)
         later = dict(id="later", end_s=14, team=None, shot_value=None)
@@ -95,3 +136,17 @@ class EventOwnershipTests(unittest.TestCase):
         frames[15]["scene"] = 1
         frames[15]["players"] = []
         self.assertIsNone(tracked_identity(obs, frames, "a", 4))
+
+    def test_view_mode_glitch_keeps_observed_same_scene_identity(self):
+        person = dict(track_id="a", team="CAN", source="detected", box=[0, 0, 100, 200])
+        frames = [
+            dict(t=i / 6, scene=1, mode="wide", players=[person]) for i in range(25)
+        ]
+        frames[12]["mode"] = "closeup"
+        obs = {
+            "a": [
+                dict(player_id="CAN:2", video_time_s=t, ocr_confidence=0.99)
+                for t in [0, 0.5, 1, 1.5]
+            ]
+        }
+        self.assertEqual(tracked_identity(obs, frames, "a", 4)["player_id"], "CAN:2")

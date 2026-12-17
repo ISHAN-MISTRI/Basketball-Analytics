@@ -3,6 +3,7 @@
 from bisect import bisect_left
 from copy import deepcopy
 import numpy as np
+from .jersey_ownership import clear_torso_separation
 
 
 def recover_neural_gaps(records, balls, maximum_gap=0.6):
@@ -95,7 +96,16 @@ def independent_identity(observations, track_id, t, team=None, window=3):
     }
 
 
-def tracked_identity(observations, frames, track_id, t, team=None):
+def tracked_identity(
+    observations,
+    frames,
+    track_id,
+    t,
+    team=None,
+    minimum=4,
+    minimum_confidence=0.9,
+    allow_truncated=False,
+):
     """Propagate repeated OCR only through a short, continuously visible track."""
     from collections import Counter
 
@@ -103,7 +113,7 @@ def tracked_identity(observations, frames, track_id, t, team=None):
         r
         for r in observations.get(track_id, [])
         if abs(r["video_time_s"] - t) <= 6
-        and r["ocr_confidence"] >= 0.9
+        and r["ocr_confidence"] >= minimum_confidence
         and (team is None or r["player_id"].startswith(team + ":"))
     ]
     unique = {(round(r["video_time_s"], 3), r["player_id"]): r for r in rows}
@@ -116,11 +126,13 @@ def tracked_identity(observations, frames, track_id, t, team=None):
     # unrelated competing numbers always prevent propagation.
     others = [r for r in rows if r["player_id"] != winner]
     if (
-        n < 4
+        n < minimum
         or any(
-            r["player_id"].split(":")[-1] not in winner.split(":")[-1] for r in others
+            r["player_id"].split(":")[0] != winner.split(":")[0]
+            or r["player_id"].split(":")[-1] not in winner.split(":")[-1]
+            for r in others
         )
-        or len(others) > 1
+        or (len(others) > 1 and not (allow_truncated and n >= len(others) * 2))
     ):
         return None
     support = [r for r in rows if r["player_id"] == winner]
@@ -129,24 +141,19 @@ def tracked_identity(observations, frames, track_id, t, team=None):
     if times[-1] - times[0] < 0.5 or abs(anchor - t) > 4:
         return None
     sequence = [
-        f for f in frames if min(anchor, t) - 0.01 <= f["t"] <= max(anchor, t) + 0.18
+        f for f in frames if min(anchor, t) - 0.01 <= f["t"] <= max(anchor, t) + 0.01
     ]
-    if not sequence or any(
-        f["mode"] != "wide" or f["scene"] != sequence[0]["scene"] for f in sequence
-    ):
+    if not sequence or any(f["scene"] != sequence[0]["scene"] for f in sequence):
         return None
     previous = None
     for frame in sequence:
-        person = next(
-            (
-                p
-                for p in frame["players"]
-                if p["track_id"] == track_id and p["source"] == "detected"
-            ),
-            None,
-        )
+        person = next((p for p in frame["players"] if p["track_id"] == track_id), None)
         if person is None:
             return None
+        if person["source"] != "detected":
+            pose = np.array(person.get("keypoints", []))
+            if pose.shape != (17, 3) or min(pose[j, 2] for j in [5, 6, 11, 12]) < 0.5:
+                return None
         box = np.array(person["box"])
         h = box[3] - box[1]
         center = (box[:2] + box[2:]) / 2
@@ -166,7 +173,11 @@ def tracked_identity(observations, frames, track_id, t, team=None):
                 np.maximum(0, np.minimum(box[2:], ob[2:]) - np.maximum(box[:2], ob[:2]))
             )
             union = np.prod(box[2:] - box[:2]) + np.prod(ob[2:] - ob[:2]) - intersection
-            if union > 0 and intersection / union > 0.45:
+            if (
+                union > 0
+                and intersection / union > 0.45
+                and not clear_torso_separation(person, other)
+            ):
                 return None
         previous = (frame["t"], center, h)
     return {
@@ -176,6 +187,7 @@ def tracked_identity(observations, frames, track_id, t, team=None):
         "source": "OCR_consensus_through_visible_track",
         "nearest_OCR_time_s": anchor,
         "maximum_propagation_s": 4,
+        "minimum_full_number_readings": minimum,
     }
 
 

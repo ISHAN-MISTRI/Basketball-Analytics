@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 import bisect
 import numpy as np
 from .temporal_evidence import independent_identity, tracked_identity
+from .shot_outcomes import recovery_miss
 
 
 def identity_at(observations, track_id, t, team=None, window=1.5):
@@ -167,6 +168,8 @@ def predict_shooting(
     temporal_evidence=False,
     track_consensus=False,
     event_ownership=False,
+    prefer_later_release=False,
+    control=None,
 ):
     frames = tracks["frames"]
     times = [f["t"] for f in frames]
@@ -216,6 +219,9 @@ def predict_shooting(
     events, rejected = [], []
     for episode in proposals["episodes"]:
         start, end = episode["start_s"], episode["end_s"]
+        later_release = prefer_later_release or episode.get(
+            "continuation_after_rim", False
+        )
         actions = [
             c
             for c in episode["cues"]
@@ -349,8 +355,17 @@ def predict_shooting(
         if event_ownership:
             # The three-second release search can include the preceding miss.
             # Its rim contact must not become this putback's arrival/outcome.
-            approach = [a for a in approach if a["t"] >= start - 0.35]
-            basket_hits = [t for t in basket_hits if t >= start - 0.35]
+            rim_start = episode.get("minimum_rim_time_s", start - 0.35)
+            approach = [a for a in approach if a["t"] >= rim_start]
+            basket_hits = [t for t in basket_hits if t >= rim_start]
+            raw_rim_times = {t for t in raw_rim_times if t >= rim_start}
+            if episode.get("continuation_after_rim"):
+                contacts = [c for c in contacts if c["t"] >= start - 0.2]
+            raw_trace = [(t, p) for t, p in raw_trace if t >= rim_start]
+            raw_motion = len({t for t, p in raw_trace}) >= 3 and (
+                np.ptp([p[1] for t, p in raw_trace]) > 0.35
+                or np.ptp([p[0] for t, p in raw_trace]) > 0.5
+            )
         flight_supported = (
             temporal_evidence
             and any(
@@ -488,6 +503,7 @@ def predict_shooting(
             and selected["launch"]
             and wrist_person
             and wrist_person["track_id"] != selected["person"]["track_id"]
+            and (not later_release or selected["t"] >= wc["t"] - 0.10)
         ):
             wrist_person = None
         if event_ownership and wrist_person and selected:
@@ -551,6 +567,16 @@ def predict_shooting(
                 ident = independent_identity(obs, person["track_id"], release)
         if person and track_consensus:
             linked = tracked_identity(obs, frames, person["track_id"], release)
+            if linked is None and free_throw_contact:
+                linked = tracked_identity(
+                    obs,
+                    frames,
+                    person["track_id"],
+                    release,
+                    minimum=2,
+                    minimum_confidence=0.85,
+                    allow_truncated=True,
+                )
             if linked:
                 if ident is None or ident["player_id"] == linked["player_id"]:
                     ident = linked
@@ -614,6 +640,7 @@ def predict_shooting(
                 "end_s": end,
                 "confirmed_after_s": min(clip_end - 0.01, end + 10),
                 "track_id": person["track_id"] if person else None,
+                "scene": frames[fi]["scene"],
                 "player_id": pid,
                 "team": team,
                 "made": None,
@@ -724,6 +751,14 @@ def predict_shooting(
                 "outcome_source"
             ] = "rim_deflection_and_unchanged_video_scoreboard"
             e["confirmed_after_s"] = post[0]["video_time_s"]
+    if control:
+        for e in events:
+            recovered = recovery_miss(e, events, control["frames"], supported)
+            if recovered:
+                e["made"] = False
+                e["evidence"]["outcome_source"] = recovered["source"]
+                e["evidence"]["recovery_confirmation"] = recovered
+                e["confirmed_after_s"] = recovered["scoreboard_confirmation_s"]
     for e in events:
         if e["player_id"]:
             r = next(r for r in roster if r["player_id"] == e["player_id"])
@@ -750,4 +785,6 @@ def predict_shooting(
         **({"temporal_evidence_gate": True} if temporal_evidence else {}),
         **({"visible_track_identity_gate": True} if track_consensus else {}),
         **({"event_ownership_gate": True} if event_ownership else {}),
+        **({"post_rim_control_outcomes": True} if control else {}),
+        **({"prefer_later_release": True} if prefer_later_release else {}),
     }

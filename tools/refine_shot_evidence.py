@@ -5,6 +5,7 @@ import bisect
 import json
 import time
 import os
+from collections import Counter
 from pathlib import Path
 
 os.environ.setdefault("USE_TF", "0")
@@ -23,9 +24,13 @@ def main():
         p.add_argument("--" + key, type=Path, required=True)
     p.add_argument("--end", type=float, default=300)
     p.add_argument("--score-windows-only", action="store_true")
+    p.add_argument("--context-actions", action="store_true")
+    p.add_argument("--stride", type=int, default=1)
     a = p.parse_args()
     if a.output.exists():
         raise FileExistsError(a.output)
+    if not 1 <= a.stride <= 6:
+        raise ValueError("Stride must be between one and six")
     tracks = json.loads(a.tracks.read_text())
     proposals = json.loads(a.proposals.read_text())
     if tracks.get("identity_evidence") != "raw-ocr" or any(
@@ -46,6 +51,7 @@ def main():
     cap = cv2.VideoCapture(str(a.video))
     fps = cap.get(cv2.CAP_PROP_FPS)
     cursor = crops = observations = 0
+    classes = Counter()
     started = time.monotonic()
     a.output.parent.mkdir(parents=True, exist_ok=True)
     with a.output.open("x", encoding="utf-8") as out:
@@ -67,15 +73,15 @@ def main():
                     <= change["possible_interval_s"][1] + 1
                 ]
             additions, boxes = [], []
-            if windows and frame["mode"] == "wide":
+            if windows and frame["mode"] == "wide" and i % a.stride == 0:
                 for rim in frame.get("rims", [])[:1]:
                     cx, cy = (rim[0] + rim[2]) / 2, (rim[1] + rim[3]) / 2
                     boxes.append(
                         [
-                            max(0, int(cx - 210)),
-                            max(0, int(cy - 200)),
-                            min(1920, int(cx + 210)),
-                            min(1080, int(cy + 240)),
+                            max(0, int(cx - (450 if a.context_actions else 210))),
+                            max(0, int(cy - (230 if a.context_actions else 200))),
+                            min(1920, int(cx + (450 if a.context_actions else 210))),
+                            min(1080, int(cy + (550 if a.context_actions else 240))),
                         ]
                     )
                 # Extra resolution at the release hands, selected by neural cues.
@@ -113,17 +119,32 @@ def main():
                             continue
                         crops += 1
                         for e in detector.predict(image[top:bottom, l:r]):
-                            if e["class_id"] not in (0, 1):
+                            if e["class_id"] not in (
+                                (0, 1, 5, 6) if a.context_actions else (0, 1)
+                            ):
                                 continue
                             b = e["box"]
                             w, h = b[2] - b[0], b[3] - b[1]
-                            if not (4 < w < 85 and 4 < h < 85 and 0.45 < w / h < 2.2):
+                            if e["class_id"] in (0, 1) and not (
+                                4 < w < 85 and 4 < h < 85 and 0.45 < w / h < 2.2
+                            ):
                                 continue
+                            if e["class_id"] in (5, 6) and not (
+                                75 < h < 510
+                                and 25 < w < 350
+                                and e["confidence"] >= 0.45
+                            ):
+                                continue
+                            classes[e["class_id"]] += 1
                             additions.append(
                                 {
                                     **e,
                                     "box": [b[0] + l, b[1] + top, b[2] + l, b[3] + top],
-                                    "source": "high_resolution_shot_neural_ROI",
+                                    "source": (
+                                        "high_resolution_context_action"
+                                        if e["class_id"] in (5, 6)
+                                        else "high_resolution_shot_neural_ROI"
+                                    ),
                                 }
                             )
                 observations += len(additions)
@@ -143,10 +164,13 @@ def main():
     meta = {
         "frames": len(rows),
         "crops": crops,
-        "raw_ball_observations": observations,
+        "raw_ball_observations": classes[0] + classes[1],
+        "raw_action_observations": classes[5] + classes[6],
         "reads_official_statistics": False,
         "reads_reviewed_events": False,
         "score_windows_only": a.score_windows_only,
+        "context_actions": a.context_actions,
+        "stride": a.stride,
         "elapsed_s": time.monotonic() - started,
         "input_sha256": {
             k: sha256(getattr(a, k))

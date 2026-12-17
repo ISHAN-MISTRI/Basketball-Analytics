@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>France–Canada player box scores</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1320;color:#ecf2f8;font:16px Segoe UI,Arial,sans-serif}
+main{max-width:1500px;margin:auto;padding:28px}h1{font-size:28px;margin:14px 0}p{line-height:1.5;color:#b5c6d6}
+a{color:#8bc7ff}section{border:1px solid #2d4156;border-radius:12px;background:#121f30;padding:20px;margin:20px 0}
+.controls{display:flex;gap:18px;align-items:end;flex-wrap:wrap}label{display:flex;flex-direction:column;gap:8px}
+select{padding:12px;color:#ecf2f8;background:#192c40;border:1px solid #526a80;border-radius:6px;font:inherit}
+.scroll{overflow:auto;max-height:65vh;border:1px solid #45596c;border-radius:6px}
+table{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}th,td{padding:11px 12px;text-align:center;white-space:nowrap;border-right:1px solid #31465c;border-bottom:1px solid #31465c}
+th{background:#203951;position:sticky;top:0;z-index:2}td{background:#121f30}tr:nth-child(even) td{background:#17283b}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;z-index:1;min-width:220px}th:first-child{z-index:3}
+.badge{display:inline-block;padding:6px 12px;background:#1c3d56;border-radius:5px;color:#c6e9ff}#source{margin-bottom:8px}
+#metricControl{display:none}.difference{font-weight:600;color:#f1d095}small{color:#adbdcc}
+</style></head><body><main>
+<a href="meeting.html">Back to the meeting overview</a>
+<h1>France–Canada player box scores</h1>
+<p>The same roster is shown across datasets. Choose a view below; the film-room video remains unchanged.</p>
+<section><div class="controls">
+<label>Dataset<select id="dataset">
+<option value="ai">AI detections — five-minute clip</option>
+<option value="reviewed">Reviewed shooting — five-minute clip</option>
+<option value="compare">Compare AI with reviewed shooting</option>
+<option value="official">Official box score — full game</option>
+</select></label>
+<label id="metricControl">Compare metric<select id="metric"></select></label>
+<a id="download" download>Download this CSV</a>
+</div><h2 id="source"></h2><span class="badge" id="scope"></span><p id="explanation"></p></section>
+<section><div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<p><small>A dash means unavailable or undefined; it is not a verified zero. Dribble figures are partial estimates. Full-game totals cannot be used as five-minute detection targets.</small></p></section>
+<section><h2 id="reviewTitle">Reviewed shooting events</h2>
+<p><a href="Complete%20reviewed%20shot%20events.csv" download>Complete event ledger</a> ·
+<a href="Every%20reviewed%20shot%20vs%20AI.csv" download>Each reviewed event compared with AI</a> ·
+<a href="Unmatched%20AI%20shot%20proposals.csv" download>Unmatched AI proposals</a></p>
+<p id="accuracy"></p></section>
+</main>
+<script id="data" type="application/json">__DATA_JSON__</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent);
+const byId=id=>document.getElementById(id);
+const shooting=['PTS','FGM','FGA','FG%','2PM','2PA','2P%','3PM','3PA','3P%','FTM','FTA','FT%'];
+for(const key of shooting){const option=document.createElement('option');option.value=key;option.textContent=key;byId('metric').append(option)}
+function cell(row,text,header=false){const element=document.createElement(header?'th':'td');element.textContent=text;row.append(element);return element}
+function display(value,key){if(value===null||value===undefined||value==='')return '—';const number=Number(value);if(!Number.isFinite(number))return String(value);return key.endsWith('%')?number.toFixed(1)+'%':Number.isInteger(number)?String(number):number.toFixed(2)}
+function draw(){
+ const mode=byId('dataset').value,compare=mode==='compare';
+ byId('metricControl').style.display=compare?'flex':'none';
+ const source=compare?'ai':mode,rows=data.rows[source];
+ byId('scope').textContent=mode==='official'?'Full game':'Video interval [0,300) seconds';
+ const labels={ai:'Automatic detections',reviewed:'Reviewed shooting ledger',official:'Official reference transcription',compare:'Same-clip comparison'};
+ byId('source').textContent=labels[mode];
+ const notes={ai:'Partial video-derived player counts. Missed attempts, unresolved identities and false proposals affect totals. Non-shooting statistics are not yet validated.',
+ reviewed:'Shooting totals calculated from the sixteen previously reviewed, reference-assisted events. Non-shooting categories were not reviewed in this clip.',
+ official:'Full-game official statistics supplied as a separate reference. These values are not AI detections and do not describe only this clip.',
+ compare:'AI partial shooting counts and the reviewed shooting ledger cover the same five-minute interval. Differences are not a complete accuracy score.'};
+ byId('explanation').textContent=notes[mode];
+ byId('download').href=encodeURI(compare?'AI vs reference player shooting.csv':data.files[source]);
+ byId('head').replaceChildren();byId('body').replaceChildren();
+ const metric=byId('metric').value;
+ const keys=compare?['AI '+metric,'Reviewed '+metric,metric.endsWith('%')?'Difference (pp)':'Difference']:data.metrics;
+ const head=document.createElement('tr');for(const label of ['Player','Team','#',...keys])cell(head,label,true);byId('head').append(head);
+ for(const person of rows){
+  const row=document.createElement('tr');cell(row,person.name);cell(row,person.team);cell(row,person.jersey);
+  if(compare){
+   const reference=data.rows.reviewed.find(p=>p.player_id===person.player_id);
+   const av=person[metric],rv=reference[metric];cell(row,display(av,metric));cell(row,display(rv,metric));
+   const known=av!==''&&av!==null&&av!==undefined&&rv!==''&&rv!==null&&rv!==undefined;
+   const difference=known?Number(av)-Number(rv):null;
+   cell(row,known?(metric.endsWith('%')?difference.toFixed(1)+' pp':display(difference,metric)):'—').className='difference';
+  }else for(const key of keys)cell(row,display(person[key],key));
+  byId('body').append(row);
+ }
+}
+byId('dataset').onchange=draw;byId('metric').onchange=draw;
+const summary=data.evaluation;
+byId('reviewTitle').textContent=summary.reference_attempts+' reviewed shooting events';
+byId('accuracy').textContent=summary.temporally_matched+' of '+summary.reference_attempts+' reference attempts match by time; '+summary.fully_correct_events+' have the correct player, outcome and value together. '+summary.unmatched_predictions+' AI proposals have no reference match. This is a development comparison, not held-out validation.';
+draw();
+</script></body></html>
