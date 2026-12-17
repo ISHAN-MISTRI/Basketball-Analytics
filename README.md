@@ -2,6 +2,8 @@
 
 Reusable, auditable video analysis for Michael's scouting workflow. Current version is a development baseline requiring human review. The earlier Serbia–Slovenia sample is preserved in its original folder.
 
+**Local web application:** double-click `Start Film Room.cmd`, or run `python tools/serve_workspace.py --open-browser`, then open **http://127.0.0.1:8780/** in Chrome. The app has a film library, real video uploads/background inference, annotated playback, player tables, event comparisons, scouting drafts and downloads. See [workspace setup, tested behavior and upload limitations](docs/film-workspace.md). The accepted France–Canada video is unchanged; complete automatic statistics and 90% accuracy remain unfinished.
+
 The current five-minute checkpoint is documented in [`docs/clip-resume-2026-12-17.md`](docs/clip-resume-2026-12-17.md): 14 of 16 reviewed attempts match by time, eight matched shooters are correct, and five events have the correct player, result and shot value together. Four proposals have no reference match. Complete automatic player statistics are **not yet reliable**. Automatic predictions, reviewed clip totals and official full-game references remain separate. The earlier six-minute baseline is retained in [`docs/automatic-pipeline.md`](docs/automatic-pipeline.md) as experiment history.
 
 ## Layout

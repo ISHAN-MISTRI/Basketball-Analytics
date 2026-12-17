@@ -207,7 +207,7 @@ def infer_possession(samples, scoreboard, observations):
             if ident
             else person.get("team") if person else None
         )
-        if team not in ("CAN", "FRA"):
+        if not team:
             status = "unknown"
             reason = "team_unresolved"
         states.append(
@@ -309,7 +309,7 @@ def stabilize_uniform_teams(samples, radius=0.4):
     votes = defaultdict(list)
     for s in samples:
         for p in s["players"]:
-            if p.get("team") in ("CAN", "FRA"):
+            if p.get("team"):
                 votes[(s["scene"], p["track_id"])].append((s["t"], p["team"]))
     for s in samples:
         for p in s["players"]:
@@ -504,10 +504,19 @@ def detect_dribbles(samples, scoreboard, observations):
 
 
 def finalize_control(samples, states, events, roster):
+    teams = list(dict.fromkeys(r["team"] for r in roster))
+    if not teams:
+        teams = list(
+            dict.fromkeys(
+                p["team"] for s in samples for p in s["players"] if p.get("team")
+            )
+        )
+    if not teams:
+        teams = ["CAN", "FRA"]
     # A completed observed bounce can support control during its short hand gap.
     # It never backfills missing ball coordinates or a missing jersey identity.
     for e in events:
-        if e["status"] != "detected" or e["team"] not in ("CAN", "FRA"):
+        if e["status"] != "detected" or e["team"] not in teams:
             continue
         for s, st in zip(samples, states):
             if (
@@ -523,13 +532,13 @@ def finalize_control(samples, states, events, roster):
                     status="trajectory_supported",
                     reason="completed_observed_dribble_cycle",
                 )
-    counts = {"CAN": 0.0, "FRA": 0.0}
+    counts = {team: 0.0 for team in teams}
     live = 0.0
     unknown = 0.0
     detected = 0
     possible = 0
     excluded = 0
-    team_counts = {t: {"detected": 0, "possible": 0} for t in ["CAN", "FRA", "unknown"]}
+    team_counts = {t: {"detected": 0, "possible": 0} for t in teams + ["unknown"]}
     players = {
         r["player_id"]: {
             **r,
@@ -564,7 +573,7 @@ def finalize_control(samples, states, events, roster):
                 continue
             detected += e["status"] == "detected"
             possible += e["status"] == "possible"
-            team_counts[e["team"] if e["team"] in ("CAN", "FRA") else "unknown"][
+            team_counts[e["team"] if e["team"] in teams else "unknown"][
                 e["status"]
             ] += 1
             if e["player_id"] in players:

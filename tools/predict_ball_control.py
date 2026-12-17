@@ -128,7 +128,7 @@ def main():
             s["mode"] == "wide"
             and s["clock_state"] == "running_clock"
             and s["status"] in ("supported", "trajectory_supported")
-            and s["team"] in ("CAN", "FRA")
+            and s["team"] in result["summary"]["control_time_s"]
         )
         key = (
             s["scene"],

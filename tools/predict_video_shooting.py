@@ -104,7 +104,14 @@ def main():
         "w", newline="", encoding="utf-8-sig"
     ) as f:
         rows = list(result["player_counts"].values())
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w = csv.DictWriter(
+            f,
+            fieldnames=(
+                list(rows[0])
+                if rows
+                else ["player_id", "team", "jersey", "name", "detected_attempts"]
+            ),
+        )
         w.writeheader()
         w.writerows(rows)
     summary = {
