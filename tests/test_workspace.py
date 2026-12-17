@@ -76,6 +76,7 @@ class WorkspaceTests(unittest.TestCase):
         job = self.workspace.create_job(self.payload())
         root = self.workspace.job_root(job["id"])
         (root / "sample.mp4").write_bytes(b"0123456789")
+        (root / "Player report.docx").write_bytes(b"PK-word-report")
         server = ThreadingHTTPServer(("127.0.0.1", 0), lambda *args: None)
         server.RequestHandlerClass = handler_for(self.workspace, server.server_port)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -96,6 +97,20 @@ class WorkspaceTests(unittest.TestCase):
             )
             response = opener.open(request)
             self.assertEqual((response.status, response.read()), (206, b"3456"))
+            self.assertIn(
+                "Player report.docx",
+                [f["name"] for f in self.workspace.files(job["id"])],
+            )
+            report = opener.open(
+                base + f"/projects/{job['id']}/files/Player%20report.docx?download=1"
+            )
+            self.assertEqual(report.read(), b"PK-word-report")
+            self.assertEqual(
+                report.headers.get_content_type(),
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+            self.assertIn("attachment", report.headers["Content-Disposition"])
+            self.assertNotIn("word_reports", self.workspace.project(job["id"]))
             for path in [
                 f"/projects/{job['id']}/files/project.json",
                 f"/projects/{job['id']}/files/%2e%2e%2fproject.json",

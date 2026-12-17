@@ -100,9 +100,19 @@ function drawReports(){
  const previous=$('reportPlayer').value;$('reportPlayer').replaceChildren();for(const p of state.data.roster||[]){const option=node('option',p.name+' · '+p.team+' #'+p.jersey);option.value=p.player_id;$('reportPlayer').append(option)}
  if(Array.from($('reportPlayer').options).some(o=>o.value===previous))$('reportPlayer').value=previous;drawReport();
 }
-function drawReport(){const report=(state.data.reports||[]).find(r=>r.player_id===$('reportPlayer').value);$('reportSections').replaceChildren();for(const title of sections){const card=node('article');card.append(node('h3',title),node('p',report?.[title]||'No supported player-specific evaluation is available from this run yet.'));$('reportSections').append(card)}const reference=additionalPlayers().find(p=>p.player_id===$('reportPlayer').value);$('reportReferenceContext').hidden=!reference;if(reference)$('reportReferenceContext').textContent='Full-game official context · '+additionalMetrics.map(k=>k+' '+display(reference[k])).join(' · ')+'. These totals do not replace clip observations or qualitative scouting judgments.'}
+function reportDownloads(){
+ const manifest=state.data.word_reports||{};
+ const selected=(manifest.reports||[]).find(r=>r.player_id===$('reportPlayer').value);
+ for(const [id,name] of [['downloadPlayerReport',selected?.filename],['downloadAllReports',manifest.bundle_filename]]){
+  const link=$(id);const file=(state.data.files||[]).find(f=>f.name===name);
+  link.hidden=!file;link.removeAttribute('href');link.removeAttribute('download');
+  if(file){link.href=fileUrl(file.name)+'?download=1';link.download=file.name}
+ }
+ $('downloadAllReports').textContent='↓ All '+(manifest.report_count||0)+' Word reports';
+}
+function drawReport(){reportDownloads();const report=(state.data.reports||[]).find(r=>r.player_id===$('reportPlayer').value);$('reportSections').replaceChildren();for(const title of sections){const card=node('article');card.append(node('h3',title),node('p',report?.[title]||'No supported player-specific evaluation is available from this run yet.'));$('reportSections').append(card)}const reference=additionalPlayers().find(p=>p.player_id===$('reportPlayer').value);$('reportReferenceContext').hidden=!reference;if(reference)$('reportReferenceContext').textContent='Full-game official context · '+additionalMetrics.map(k=>k+' '+display(reference[k])).join(' · ')+'. These totals do not replace clip observations or qualitative scouting judgments.'}
 function drawFiles(){
- $('fileList').replaceChildren();const allowed=state.data.files.filter(f=>/\.(csv|zip|mp4|md)$/i.test(f.name));
+ $('fileList').replaceChildren();const allowed=state.data.files.filter(f=>/\.(csv|zip|mp4|md|docx)$/i.test(f.name));
  for(const f of allowed){const a=node('a',null,'file-card');a.href=fileUrl(f.name)+'?download=1';a.download=f.name;const text=node('span');text.append(node('strong',f.name),node('small',bytes(f.bytes)));a.append(node('span',f.name.split('.').pop().toUpperCase(),'file-icon'),text,node('span','↓','arrow'));$('fileList').append(a)}
 }
 function openUpload(){$('uploadDialog').showModal();$('uploadError').hidden=true}

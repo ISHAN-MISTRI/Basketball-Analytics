@@ -35,7 +35,7 @@ Analysis time depends on clip length, model startup and GPU load. A five-minute 
 
 A real six-second source was uploaded through HTTP and processed into 72 model observations and a 144-frame annotated MP4, CSVs and a valid ZIP. The first verification attempt exposed a court-JSON shape mismatch; the worker was fixed and the repeat passed. That short run returned no accepted shot predictions and is a pipeline integration check, **not** evidence of good shot recall. The failed attempt is retained as an archived internal verification record.
 
-Browser checks cover the dashboard, 24 reviewed player rows, all 16 comparison rows, six scouting sections, downloads and upload form. Byte-range media requests return HTTP 206. All **114 software tests pass**. Software tests exercise CSRF/local-host checks, private-file/path guards, interval limits, duplicate roster handling, interrupted-job recovery, configured team codes and empty-roster/uncalibrated inference. Source and model hashes accompany new results. No model training or external AI API use is claimed.
+Browser checks cover the dashboard, 24 reviewed player rows, all 16 comparison rows, six scouting sections, downloads and upload form. Byte-range media requests return HTTP 206. All **116 software tests pass**. Software tests exercise CSRF/local-host checks, private-file/path guards, interval limits, duplicate roster handling, interrupted-job recovery, configured team codes and empty-roster/uncalibrated inference. Source and model hashes accompany new results. No model training or external AI API use is claimed.
 
 The server binds only to loopback. Mutating requests require its per-session token, allowed Host and same-origin checks. Uploaded names are not used as filesystem paths. Only a fixed set of assets and project-file types is served. Uploaded videos, generated jobs, models, logs and review data remain outside Git. This is a local development application, not a hardened public multi-user service.
 
@@ -46,5 +46,6 @@ The server binds only to loopback. Mutating requests require its per-session tok
 - `assets/workspace/`: independent web UI; the accepted video renderer/assets are preserved.
 - `outputs/workspace/`: local uploads and persistent job directories.
 - `tools/serve_workspace.py`: startup entry point.
+- `tools/export_player_reports.py`: template-preserving Word report export; see [player Word reports](player-word-reports.md).
 
 The review API can calculate separately sourced human-review ledgers using the existing game-stat aggregator. It never edits frozen model predictions. A complete on-screen review editor, arbitrary broadcast calibration, three-game validation and 90% automatic accuracy remain future work.

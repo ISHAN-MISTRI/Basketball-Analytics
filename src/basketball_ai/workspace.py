@@ -392,7 +392,16 @@ class Workspace:
                 "reviewed": read_json(root / "reference_events.json")["events"],
             },
             roster=state["roster"],
-            reports=csv_rows(root / "Player scouting evidence - drafts.csv"),
+            reports=csv_rows(
+                root / "Player scouting reports - narrative.csv"
+                if (root / "Player scouting reports - narrative.csv").is_file()
+                else root / "Player scouting evidence - drafts.csv"
+            ),
+            word_reports=(
+                read_json(root / "word_reports_manifest.json")
+                if (root / "word_reports_manifest.json").is_file()
+                else {}
+            ),
             control=control["summary"],
             video="demo_share.mp4",
             video_source="Accepted reviewed presentation; new automatic results are in the AI table",
@@ -415,7 +424,8 @@ class Workspace:
             for p in sorted(self.root_for(project_id).iterdir())
             if p.is_file()
             and p.name not in {"clip.mp4", "annotated_silent.mp4"}
-            and p.suffix.lower() in {".csv", ".zip", ".mp4", ".html", ".md", ".txt"}
+            and p.suffix.lower()
+            in {".csv", ".zip", ".mp4", ".html", ".md", ".txt", ".docx"}
             and p.name != "analysis.log"
         ]
 
@@ -570,6 +580,7 @@ def handler_for(workspace, port):
                         ".md",
                         ".txt",
                         ".html",
+                        ".docx",
                     }:
                         raise ValueError("File not available")
                     if path.name in {"project.json", "roster.json", "analysis.log"}:
