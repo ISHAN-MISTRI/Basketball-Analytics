@@ -49,19 +49,32 @@ The bundled example runs directly from the checkout. Its download ZIPs are gener
 - The preserved video has older embedded control counters and an original six-minute timer/footer. The actual file and current evaluation cover five minutes (14 field-goal attempts + two free throws). The app explains this beside the film.
 - Complete automatic non-shooting stats, lineups/substitutions, qualitative grades and 90% accuracy are **not complete**. Other games require their own identity evidence, calibration and validation.
 
-## Analyse your own video
+## Full analysis on another computer — one installer
 
-[Full setup and troubleshooting](docs/installation.md). Run the minimal setup first, then use the new `.venv` Python for all package-install commands below. In brief:
+1. Clone this repository and install **Python 3.12**.
+2. Copy the private **Basketball-AI-models.zip** file into the cloned repository folder.
+3. On Windows, double-click **Setup Full Analysis.cmd**. When it finishes, open **Start Film Room.cmd**.
 
-1. Install **FFmpeg** (both `ffmpeg` and `ffprobe` on PATH).
-2. Install a PyTorch build suitable for your OS/GPU using [PyTorch’s official installer](https://pytorch.org/get-started/locally/). CPU mode is supported by the code but is substantially slower; the tested inference hardware is a Windows NVIDIA GTX 1650 with 4 GB VRAM. Apple MPS inference is not implemented.
-3. Install optional dependencies: `python tools/setup_environment.py --analysis` using Python 3.12.
-4. Import your authorized model files: `.venv/bin/python tools/setup_models.py --source-dir /path/to/weights` (Windows: `.venv\Scripts\python.exe`). This verifies all SHA-256 values from [models/manifest.json](models/manifest.json).
-5. Run `python tools/check_install.py --analysis` using the environment Python. Then start the app and choose **New analysis**.
+The installer imports and hash-checks all four weights, creates `.venv`, installs a matched PyTorch/torchvision pair, the analysis/report dependencies and packaged FFmpeg, then checks readiness. It chooses the validated NVIDIA CUDA stack where supported, otherwise CPU. A separate FFmpeg/ffprobe installation, API key, training run or manual model-folder arrangement is not required for the main upload pipeline.
 
-**Custom detector weights are not included or automatically downloaded:** their redistribution provenance has not been established. A clone can view the bundled demo immediately after minimal installation, but new neural analysis requires those weights. No cloud API key is required.
+Terminal equivalent:
 
-A fresh upload does not automatically reproduce the saved demo’s reviewed names and court calibration. The generic profile needs a roster and supports light/dark teams; per-clip automatic 2D calibration is unfinished. The France–Canada profile only applies to its tested Q1 broadcast layout.
+```powershell
+py -3.12 tools/setup_full_analysis.py
+```
+
+macOS/Linux:
+
+```bash
+python3.12 tools/setup_full_analysis.py
+sh start-film-room.sh
+```
+
+To keep the ZIP elsewhere, pass `--models /path/to/Basketball-AI-models.zip`. To explicitly use CPU, add `--device cpu`. `--plan` prints the setup steps without installing anything. The first installation downloads several hundred MB of dependencies and needs an internet connection; normal inference uses local weights.
+
+**The private model ZIP is transferred separately, not committed to GitHub.** It contains the custom detector, pose weights and two OCR weights. On the original working machine, create it with `python tools/setup_models.py --export outputs/model-transfer/Basketball-AI-models.zip`. The manifest pins the expected hashes. Missing or modified weights cause setup to stop; it never replaces them with another model silently. See [installation, GPU support and troubleshooting](docs/installation.md).
+
+This installs the current inference pipeline. It does not complete the unfinished stat detectors or establish 90% accuracy. A new upload still needs its own roster and calibration/review; the saved demo’s reviewed information is never copied into unrelated footage. Start with a short clip after setup. CPU is slower; Apple/AMD GPU acceleration is not implemented. Newer NVIDIA architectures outside the validated CUDA 12.6 stack default to CPU; driver installation is not automated.
 
 ## Repository map
 

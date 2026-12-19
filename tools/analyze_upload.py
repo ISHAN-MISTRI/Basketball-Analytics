@@ -22,6 +22,7 @@ from basketball_ai.stats import METRICS
 from basketball_ai.jersey_ownership import number_owner
 from basketball_ai.automatic_shooting import identity_at
 from basketball_ai.scoreboard import validate_scoreboard
+from basketball_ai.media_runtime import ffmpeg_executable
 
 
 def progress(stage, percent):
@@ -32,6 +33,8 @@ def progress(stage, percent):
 
 
 def run(command):
+    if command[0] == "ffmpeg":
+        command = [ffmpeg_executable(), *command[1:]]
     subprocess.run(list(map(str, command)), check=True)
 
 
@@ -82,9 +85,7 @@ def infer(video, root, repo, record, roster):
     reader = easyocr.Reader(
         ["en"],
         gpu=False,
-        model_storage_directory=str(
-            repo / "models/easyocr"
-        ),
+        model_storage_directory=str(repo / "models/easyocr"),
         download_enabled=False,
     )
     tracker = ByteTrackTracker(

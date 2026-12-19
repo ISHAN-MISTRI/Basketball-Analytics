@@ -1,38 +1,77 @@
-# Installation and portability
+# Full-analysis setup
 
-Use the root README quick start with Python 3.12. Minimal saved-demo mode uses Python’s standard library and the repository assets. It can serve the bundled video, tables and reports without torch, CUDA, Word, FFmpeg or any API key. Install editable (`pip install -e .`) from a complete checkout; an isolated wheel does not include the historical tools or external media.
+## Windows
 
-## Full inference
+1. Install Python 3.12 and clone this repository.
+2. Copy **Basketball-AI-models.zip** from the original project machine into the repository folder.
+3. Double-click **Setup Full Analysis.cmd** and let it finish.
+4. Double-click **Start Film Room.cmd**, open http://127.0.0.1:8780/ in Chrome, and keep the server window open.
 
-Install FFmpeg using your OS package manager, then confirm `ffmpeg -version` and `ffprobe -version`. Install an appropriate PyTorch/torchvision build from the official PyTorch installer, then `python tools/setup_environment.py --analysis`. If the environment was already created, use its Python for the PyTorch installation. Do not copy a Windows virtual environment to another machine.
+Alternatively: `py -3.12 tools/setup_full_analysis.py --models "C:/path/to/Basketball-AI-models.zip"`.
 
-Model files must be in this layout:
+## macOS (Apple Silicon) and Linux
 
-```text
-models/checkpoint_best_ema.pth
-models/yolo11n-pose.pt
-models/easyocr/craft_mlt_25k.pth
-models/easyocr/english_g2.pth
+Install Python 3.12, clone the repository and copy the same model ZIP into it. Run:
+
+```bash
+python3.12 tools/setup_full_analysis.py
+sh start-film-room.sh
 ```
 
-Run `python tools/setup_models.py --source-dir /path/to/authorized/model-directory` with the environment Python; it searches recursively, verifies hashes before copying and refuses mismatches. Running without `--source-dir` checks installed files. The custom RF-DETR checkpoint cannot be reconstructed from this source alone: supply the trained weights separately after confirming redistribution rights. The manifest records its exact identity. Public pose/OCR sources and their licenses are also described there. The upload worker does not silently download missing models.
+No environment activation is required. Subsequent package commands should use `.venv/bin/python` (Windows: `.venv\Scripts\python.exe`). Never copy a virtual environment between systems.
 
-Use `python tools/check_install.py --analysis` before starting a new job. A missing model/dependency means the saved demo still works but new analysis cannot run. Source video and a roster are needed for named player output. The France–Canada profile only reuses identity metadata and the tested Q1 scoreboard crop, never full-game stats. CPU fallback exists but is not performance-equivalent to the tested CUDA setup; MPS is not implemented.
+The new clean installation was tested on Windows x86-64 in CPU mode. Linux and Apple Silicon paths are provided but have not been tested on those machines. Intel macOS does not have wheels for the pinned Torch 2.6 stack; use a supported Windows/Linux machine instead.
 
-## Existing workstation compatibility
+## What the installer does
 
-The application first uses an explicitly exported `BASKETBALL_DEMO_DIR`. Otherwise it keeps the original sibling `Friday Meeting - France Canada` packet if present; on a clean clone it uses `examples/france-canada`. New uploads live in `outputs/workspace/`. The server can also be started with `python -m basketball_ai --demo-dir /path/to/packet --port 8780`. `.env.example` documents the optional variable; .env files are not automatically loaded.
+- Verifies the entire transfer bundle against the repository’s model hashes before replacing any installed weights. It extracts only known model paths, rejects unsafe paths and does not deserialize weight files during installation.
+- Creates the local `.venv` and installs the application.
+- Installs matching Torch 2.6.0 and torchvision 0.21.0 from the official PyTorch CPU/CUDA 12.6 index. On macOS it uses PyPI’s platform wheels.
+- Chooses CUDA automatically only on supported x86-64 NVIDIA systems (compute capability 5.x–9.x); other hardware uses CPU. Newer architectures need a separately validated stack, so auto mode chooses CPU for them. Use `--device cpu` to force the CPU build, or `--device cuda` only on compatible NVIDIA hardware. System GPU drivers are not installed or changed.
+- Installs the detector, tracking, OCR, pose and Word-export Python dependencies plus imageio-ffmpeg’s packaged executable.
+- Checks FFmpeg execution, package availability, model hashes, Torch/torchvision operator compatibility and the usable execution device.
 
-## Reports
+The main upload pipeline uses system FFmpeg if present, otherwise the packaged binary. It uses ffprobe metadata where available; otherwise OpenCV supplies validated frame-count/FPS metadata. Unreadable or indeterminate-duration files are rejected; unusually encoded/VFR containers may still require system ffprobe for authoritative metadata. Older archived CLI utilities may still require ffmpeg/ffprobe on PATH.
 
-Viewing/downloading the shipped Word files needs no Word installation. Generating new ones needs `pip install -e .[reports]` and an authorized copy of Michael’s supplied template passed explicitly to `tools/export_player_reports.py`. The original template is intentionally not published. The optional PowerShell PDF renderer requires installed Microsoft Word and only works on Windows; it is a QA helper, not a runtime dependency.
+The first install needs internet and downloads several hundred MB; a CUDA build is larger. No cloud API key or new model training is required. The main saved demo still works with the lightweight installer from README and no models.
+
+## The private model bundle
+
+On the working source machine, use its installed Python:
+
+```bash
+python tools/setup_models.py --export outputs/model-transfer/Basketball-AI-models.zip
+```
+
+The ZIP contains only:
+
+```text
+manifest.json
+checkpoint_best_ema.pth
+yolo11n-pose.pt
+easyocr/craft_mlt_25k.pth
+easyocr/english_g2.pth
+```
+
+Transfer that one ZIP privately to the other computer. It stays ignored by Git. Importing does not trust an archive-supplied manifest; the checked-out manifest controls accepted file hashes. Keep the custom checkpoint’s redistribution and upstream licenses in mind before sharing the bundle beyond authorized machines. The custom detector cannot be reconstructed from source alone and has no public download configured.
+
+To import manually: `python tools/setup_models.py --archive /path/to/Basketball-AI-models.zip`. The older `--source-dir` option still imports from a directory. Run `python tools/check_install.py --analysis` at any time using the environment Python.
+
+## After setup
+
+Start the app and analyse a short clip before a five-minute job. Working installation does not mean complete automatic basketball statistics: unresolved events, missing calibration, non-shooting detectors and the measured accuracy limits remain documented in README. CPU inference can be substantially slower than CUDA. The included five-minute demonstration retains reviewed labels and is separate from new-upload inference.
+
+Set `BASKETBALL_DEMO_DIR` in your shell or pass `python -m basketball_ai --demo-dir /path/to/packet` to use a different saved packet. `.env.example` is documentation; .env files are not automatically loaded. New uploads/results stay in ignored `outputs/workspace/`.
+
+Viewing shipped Word reports needs no Word installation. New report generation still requires an authorized report template; the original client template is not published. The optional Microsoft Word PDF renderer is Windows-only QA tooling.
 
 ## Troubleshooting
 
-- Page or video unavailable: keep the server terminal open, visit http://127.0.0.1:8780/ in Chrome and refresh. A saved page can remain visible after the server stops.
-- Missing Python environment: run the platform-specific setup command from README. Start Film Room.cmd uses this repo’s .venv, never a sibling environment.
-- Missing FFmpeg: add both executables to PATH and restart the server terminal.
-- Missing model/dependency: use the checks above. Do not enter private API keys into this application; none are required.
-- GPU memory pressure: process a shorter interval or run on CPU; five-minute clips are background jobs, not instant processing. No processing-time or 90% accuracy guarantee is made.
+- Missing model ZIP: put it next to README or pass `--models` explicitly. Already verified installed models can be reused without the ZIP.
+- Hash mismatch: transfer the original bundle again. Do not disable verification or substitute different weights.
+- Missing Python launcher: use the installed Python 3.12 executable to run the setup script.
+- CUDA/driver failure: rerun setup with `--device cpu`. No hardware/OS/GPU combination is guaranteed without testing it.
+- FFmpeg unavailable: rerun full setup or install `imageio-ffmpeg==0.8.2` using the environment Python.
+- Page/video stops: restart Start Film Room.cmd and keep its terminal open. Refresh Chrome.
 
-Only Windows CUDA inference has been exercised on the original machine. CI/fresh-checkout checks cover portable app behavior, not every OS/GPU/model combination.
+Official dependency references: https://pytorch.org/get-started/previous-versions/ and https://github.com/imageio/imageio-ffmpeg .

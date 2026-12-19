@@ -53,34 +53,9 @@ def write_rows(path, rows):
 
 
 def probe_video(path):
-    result = subprocess.run(
-        [
-            "ffprobe",
-            "-v",
-            "error",
-            "-select_streams",
-            "v:0",
-            "-show_entries",
-            "stream=width,height:format=duration",
-            "-of",
-            "json",
-            str(path),
-        ],
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    if result.returncode:
-        raise ValueError(
-            "This file could not be decoded as a video. Use MP4, MOV, MKV or WebM."
-        )
-    data = json.loads(result.stdout)
-    if not data.get("streams"):
-        raise ValueError("No video stream found")
-    duration = float(data["format"]["duration"])
-    if not 0 < duration < 24 * 3600:
-        raise ValueError("Invalid video duration")
-    return {"duration_s": duration, **data["streams"][0]}
+    from .media_runtime import probe_metadata
+
+    return probe_metadata(path)
 
 
 class Workspace:

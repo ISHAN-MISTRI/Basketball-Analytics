@@ -5,6 +5,10 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from basketball_ai.model_bundle import import_bundle, export_bundle
 
 
 def digest(path):
@@ -18,12 +22,30 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--archive",
+        type=Path,
+        help="Import the private Basketball-AI-models.zip bundle",
+    )
+    parser.add_argument(
+        "--export",
+        type=Path,
+        help="Create a private transfer ZIP from verified installed weights",
+    )
+    parser.add_argument(
         "--source-dir",
         type=Path,
         help="Directory containing your licensed model files (searched recursively)",
     )
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1] / "models"
+    if args.archive:
+        for name in import_bundle(root, args.archive):
+            print("Imported and verified:", name)
+    if args.export:
+        sha = export_bundle(root, args.export)
+        print("Model bundle created:", args.export)
+        print("SHA-256:", sha)
+        return
     manifest = json.loads((root / "manifest.json").read_text())
     expected = {
         manifest["detector"]["filename"]: manifest["detector"]["sha256"],

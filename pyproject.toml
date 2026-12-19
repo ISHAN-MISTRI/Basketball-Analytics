@@ -10,10 +10,11 @@ requires-python = ">=3.12,<3.13"
 dependencies = []
 
 [project.optional-dependencies]
-analysis = ["numpy>=2.0.2,<2.5", "opencv-python==4.11.0.86", "supervision>=0.29,<0.33", "rfdetr==1.8.1", "trackers==2.7.0", "easyocr==1.7.2", "Pillow>=10,<13", "scipy>=1.13,<1.16", "ultralytics==8.4.240"]
+analysis = ["numpy>=2.0.2,<2.5", "torch==2.6.0", "torchvision==0.21.0", "opencv-python==4.11.0.86", "opencv-python-headless==4.11.0.86", "supervision==0.32.3", "rfdetr==1.8.1", "transformers==5.27.1", "trackers==2.7.0", "easyocr==1.7.2", "Pillow>=10,<13", "scipy>=1.13,<1.16", "ultralytics==8.4.240"]
 test = ["numpy>=2.0.2,<2.5", "scipy>=1.13,<1.16", "opencv-python==4.11.0.86", "Pillow>=10,<13", "lxml>=5,<7"]
 download = ["yt-dlp==2026.12.12"]
 reports = ["lxml>=5,<7"]
+media = ["imageio-ffmpeg==0.8.2"]
 pose = ["ultralytics==8.4.240"]
 
 [project.scripts]
