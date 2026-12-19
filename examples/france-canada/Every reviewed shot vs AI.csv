@@ -1,0 +1,17 @@
+﻿reference_event_id,reference_name,reference_jersey,AI_name,status,prediction_id,AI_video_time_s,reference_video_time_s,reference_game_clock,AI_player_id,reference_player_id,AI_made,reference_made,AI_shot_value,reference_shot_value,player_id_check,made_check,shot_value_check,source
+reviewed-shot-01,Liam Mitakaro,12,Liam Mitakaro,temporally_matched,shot-proposal-001,22.0,22.3,09:37,CAN:12,CAN:12,False,False,2,2,correct,correct,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-02,Isaiah Hamilton,2,Isaiah Hamilton,temporally_matched,shot-proposal-002,26.5,26.7,09:32,CAN:2,CAN:2,True,True,2,2,correct,correct,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-03,Messi Yangala,24,,temporally_matched,shot-proposal-005,44.16667,45.5,09:13,,FRA:24,True,True,2,2,unknown,correct,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-04,Nathan Soliman,14,,missed_reference_attempt,,,62.8,08:57,,FRA:14,,True,,2,unknown,unknown,unknown,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-05,Kenyon St. Louis,1,,temporally_matched,shot-proposal-009,89.5,89.7,08:28,,CAN:1,False,False,2,2,unknown,correct,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-06,Nathan Soliman,14,,temporally_matched,shot-proposal-010,98.0,98.1,08:21,,FRA:14,True,True,2,2,unknown,correct,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-07,Liam Mitakaro,12,Liam Mitakaro,temporally_matched,shot-proposal-011,108.33333,107.8,08:11,CAN:12,CAN:12,True,True,2,2,correct,correct,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-08,Lorenz Sanz,7,,temporally_matched,wrist-extra-27,123.66667,125.1,07:53,,FRA:7,,True,2,3,unknown,unknown,wrong,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-09,Liam Mitakaro,12,Liam Mitakaro,temporally_matched,shot-proposal-016,148.0,147.3,07:31,CAN:12,CAN:12,,False,3,3,correct,unknown,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-10,Jeremy Gohier,34,Jeremy Gohier,temporally_matched,shot-proposal-017,151.33333,152.2,07:27,CAN:34,CAN:34,,False,2,2,correct,unknown,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-11,Messi Yangala,24,Messi Yangala,temporally_matched,shot-proposal-022,202.0,202.7,07:09,FRA:24,FRA:24,False,False,1,1,correct,correct,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-12,Messi Yangala,24,Messi Yangala,temporally_matched,shot-proposal-023,226.5,226.8,07:09,FRA:24,FRA:24,False,False,1,1,correct,correct,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-13,Isaiah Clarke,0,Isaiah Clarke,temporally_matched,shot-proposal-025,244.33333,244.2,06:54,CAN:0,CAN:0,,False,2,2,correct,unknown,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-14,Isaiah Clarke,0,,missed_reference_attempt,,,247.4,06:49,,CAN:0,,True,,2,unknown,unknown,unknown,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-15,Messi Yangala,24,,temporally_matched,shot-proposal-032-part1,284.0,285.1,06:22,,FRA:24,,False,2,2,unknown,unknown,correct,comparison_of_frozen_AI_predictions_with_reviewed_reference
+reviewed-shot-16,Nathan Soliman,14,,temporally_matched,shot-proposal-032-part2,285.83333,287.0,06:18,,FRA:14,,True,,2,unknown,unknown,unknown,comparison_of_frozen_AI_predictions_with_reviewed_reference

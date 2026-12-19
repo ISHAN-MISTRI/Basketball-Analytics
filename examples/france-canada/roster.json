@@ -1,0 +1,146 @@
+[
+  {
+    "player_id": "CAN:0",
+    "team": "CAN",
+    "jersey": "0",
+    "name": "Isaiah Clarke"
+  },
+  {
+    "player_id": "CAN:1",
+    "team": "CAN",
+    "jersey": "1",
+    "name": "Kenyon St. Louis"
+  },
+  {
+    "player_id": "CAN:2",
+    "team": "CAN",
+    "jersey": "2",
+    "name": "Isaiah Hamilton"
+  },
+  {
+    "player_id": "CAN:3",
+    "team": "CAN",
+    "jersey": "3",
+    "name": "Jordan Fisher"
+  },
+  {
+    "player_id": "CAN:4",
+    "team": "CAN",
+    "jersey": "4",
+    "name": "Kingston Thomas"
+  },
+  {
+    "player_id": "CAN:5",
+    "team": "CAN",
+    "jersey": "5",
+    "name": "Praise Badejo"
+  },
+  {
+    "player_id": "CAN:11",
+    "team": "CAN",
+    "jersey": "11",
+    "name": "Grady Kapuanya"
+  },
+  {
+    "player_id": "CAN:12",
+    "team": "CAN",
+    "jersey": "12",
+    "name": "Liam Mitakaro"
+  },
+  {
+    "player_id": "CAN:15",
+    "team": "CAN",
+    "jersey": "15",
+    "name": "Noah D'Acre"
+  },
+  {
+    "player_id": "CAN:23",
+    "team": "CAN",
+    "jersey": "23",
+    "name": "Tristan Edwards"
+  },
+  {
+    "player_id": "CAN:34",
+    "team": "CAN",
+    "jersey": "34",
+    "name": "Jeremy Gohier"
+  },
+  {
+    "player_id": "CAN:50",
+    "team": "CAN",
+    "jersey": "50",
+    "name": "Kurtis Baumann"
+  },
+  {
+    "player_id": "FRA:1",
+    "team": "FRA",
+    "jersey": "1",
+    "name": "Sohan Boungo"
+  },
+  {
+    "player_id": "FRA:2",
+    "team": "FRA",
+    "jersey": "2",
+    "name": "Amadou Fall"
+  },
+  {
+    "player_id": "FRA:3",
+    "team": "FRA",
+    "jersey": "3",
+    "name": "Melvyn Vounang"
+  },
+  {
+    "player_id": "FRA:6",
+    "team": "FRA",
+    "jersey": "6",
+    "name": "Sven Ngom"
+  },
+  {
+    "player_id": "FRA:7",
+    "team": "FRA",
+    "jersey": "7",
+    "name": "Lorenz Sanz"
+  },
+  {
+    "player_id": "FRA:10",
+    "team": "FRA",
+    "jersey": "10",
+    "name": "Dan Boudine"
+  },
+  {
+    "player_id": "FRA:14",
+    "team": "FRA",
+    "jersey": "14",
+    "name": "Nathan Soliman"
+  },
+  {
+    "player_id": "FRA:24",
+    "team": "FRA",
+    "jersey": "24",
+    "name": "Messi Yangala"
+  },
+  {
+    "player_id": "FRA:31",
+    "team": "FRA",
+    "jersey": "31",
+    "name": "Brandon Muela"
+  },
+  {
+    "player_id": "FRA:60",
+    "team": "FRA",
+    "jersey": "60",
+    "name": "Devon Agot Fortes Vieira"
+  },
+  {
+    "player_id": "FRA:79",
+    "team": "FRA",
+    "jersey": "79",
+    "name": "Aaron Towo-Nansi"
+  },
+  {
+    "player_id": "FRA:93",
+    "team": "FRA",
+    "jersey": "93",
+    "name": "Yohan Bassoumba"
+  }
+]

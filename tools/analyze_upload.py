@@ -83,7 +83,7 @@ def infer(video, root, repo, record, roster):
         ["en"],
         gpu=False,
         model_storage_directory=str(
-            repo.parent / "serbia-slovenia-demo/models/easyocr"
+            repo / "models/easyocr"
         ),
         download_enabled=False,
     )

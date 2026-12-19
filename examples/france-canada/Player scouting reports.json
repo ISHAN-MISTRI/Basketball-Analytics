@@ -1,0 +1,1190 @@
+{
+  "reports": [
+    {
+      "player_id": "CAN:0",
+      "team": "CAN",
+      "jersey": "0",
+      "name": "Isaiah Clarke",
+      "sections": {
+        "Body/athleticism": [
+          "The reviewed clip includes a made finish near the basket at 06:49 on the game clock.",
+          "That provides one limited view of his movement around the rim.",
+          "Height, weight and reach have not been verified.",
+          "An athleticism grade remains pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 13 points on 6-11 from the field.",
+          "Shot 6-9 from two and 0-2 from three.",
+          "Went 1-2 at the line.",
+          "In the reviewed clip, had 2 points on 1-2 from the field and 0-0 at the line.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 2 assists against 0 turnovers.",
+          "The reviewed finish supplies one example of scoring near the basket.",
+          "The AI attributed 1 partial clip dribble detection to him.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 5 rebounds: 2 offensive and 3 defensive.",
+          "Also recorded 1 steal and 0 blocks.",
+          "Was charged with 0 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #0.",
+          "Official plus/minus was -25 and efficiency was 15.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 13 points and 5 rebounds.",
+          "The retained clip ledger has 2 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [
+        "reviewed-shot-13",
+        "reviewed-shot-14"
+      ],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:1",
+      "team": "CAN",
+      "jersey": "1",
+      "name": "Kenyon St. Louis",
+      "sections": {
+        "Body/athleticism": [
+          "Available clip evidence is limited to 1 reviewed shooting action.",
+          "This evidence does not establish speed, strength or leaping ability.",
+          "Height, weight and reach remain unverified.",
+          "An athleticism grade is pending additional film."
+        ],
+        "Shooting": [
+          "Official full game: 0 points on 0-5 from the field.",
+          "Shot 0-4 from two and 0-1 from three.",
+          "No free-throw attempt was recorded.",
+          "In the reviewed clip, had 0 points on 0-1 from the field and 0-0 at the line.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 1 assist against 1 turnover.",
+          "The reviewed actions offer only a small sample of his shot creation.",
+          "The AI attributed 3 partial clip dribble detections to him.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 2 rebounds: 0 offensive and 2 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 0 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #1.",
+          "Official plus/minus was -16 and efficiency was -3.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "No points were recorded in his official full-game line.",
+          "The retained clip ledger has 1 shooting action attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [
+        "reviewed-shot-05"
+      ],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:2",
+      "team": "CAN",
+      "jersey": "2",
+      "name": "Isaiah Hamilton",
+      "sections": {
+        "Body/athleticism": [
+          "The reviewed clip includes a made dunk at 09:32 on the game clock.",
+          "That provides one limited view of his movement around the rim.",
+          "Height, weight and reach have not been verified.",
+          "An athleticism grade remains pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 7 points on 2-5 from the field.",
+          "Shot 1-2 from two and 1-3 from three.",
+          "Went 2-3 at the line.",
+          "In the reviewed clip, had 2 points on 1-1 from the field and 0-0 at the line.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 0 assists against 1 turnover.",
+          "The reviewed finish supplies one example of scoring near the basket.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 1 rebound: 0 offensive and 1 defensive.",
+          "Also recorded 2 steals and 0 blocks.",
+          "Was charged with 2 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #2.",
+          "Official plus/minus was -20 and efficiency was 5.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 7 points and 1 rebound.",
+          "The retained clip ledger has 1 shooting action attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [
+        "reviewed-shot-02"
+      ],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:3",
+      "team": "CAN",
+      "jersey": "3",
+      "name": "Jordan Fisher",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 9 points on 4-6 from the field.",
+          "Shot 3-5 from two and 1-1 from three.",
+          "No free-throw attempt was recorded.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 0 assists against 0 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 2 rebounds: 0 offensive and 2 defensive.",
+          "Also recorded 1 steal and 1 block.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #3.",
+          "Official plus/minus was +6 and efficiency was 11.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 9 points and 2 rebounds.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:4",
+      "team": "CAN",
+      "jersey": "4",
+      "name": "Kingston Thomas",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 6 points on 2-6 from the field.",
+          "Shot 2-4 from two and 0-2 from three.",
+          "Went 2-4 at the line.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 4 assists against 3 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 4 rebounds: 1 offensive and 3 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 3 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #4.",
+          "Official plus/minus was -5 and efficiency was 5.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 6 points and 4 rebounds.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:5",
+      "team": "CAN",
+      "jersey": "5",
+      "name": "Praise Badejo",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 8 points on 3-8 from the field.",
+          "Shot 1-2 from two and 2-6 from three.",
+          "No free-throw attempt was recorded.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 4 assists against 1 turnover.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 3 rebounds: 1 offensive and 2 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 0 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #5.",
+          "Official plus/minus was +6 and efficiency was 9.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 8 points and 3 rebounds.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:11",
+      "team": "CAN",
+      "jersey": "11",
+      "name": "Grady Kapuanya",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 12 points on 6-7 from the field.",
+          "Shot 6-7 from two and 0-0 from three.",
+          "No free-throw attempt was recorded.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 2 assists against 1 turnover.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "The AI attributed 0 partial clip dribble detections to him.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 3 rebounds: 0 offensive and 3 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 3 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #11.",
+          "Official plus/minus was -21 and efficiency was 15.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 12 points and 3 rebounds.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:12",
+      "team": "CAN",
+      "jersey": "12",
+      "name": "Liam Mitakaro",
+      "sections": {
+        "Body/athleticism": [
+          "The reviewed clip includes a made finish near the basket at 08:11 on the game clock.",
+          "That provides one limited view of his movement around the rim.",
+          "Height, weight and reach have not been verified.",
+          "An athleticism grade remains pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 13 points on 6-9 from the field.",
+          "Shot 5-6 from two and 1-3 from three.",
+          "No free-throw attempt was recorded.",
+          "In the reviewed clip, had 2 points on 1-3 from the field and 0-0 at the line.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 1 assist against 5 turnovers.",
+          "The reviewed finish supplies one example of scoring near the basket.",
+          "The AI attributed 3 partial clip dribble detections to him.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 1 rebound: 1 offensive and 0 defensive.",
+          "Also recorded 2 steals and 0 blocks.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #12.",
+          "Official plus/minus was -17 and efficiency was 9.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 13 points and 1 rebound.",
+          "The retained clip ledger has 3 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [
+        "reviewed-shot-01",
+        "reviewed-shot-07",
+        "reviewed-shot-09"
+      ],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:15",
+      "team": "CAN",
+      "jersey": "15",
+      "name": "Noah D'Acre",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 4 points on 1-5 from the field.",
+          "Shot 0-2 from two and 1-3 from three.",
+          "Went 1-2 at the line.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 1 assist against 3 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 2 rebounds: 2 offensive and 0 defensive.",
+          "Also recorded 1 steal and 0 blocks.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #15.",
+          "Official plus/minus was -14 and efficiency was 0.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 4 points and 2 rebounds.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:23",
+      "team": "CAN",
+      "jersey": "23",
+      "name": "Tristan Edwards",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 2 points on 1-7 from the field.",
+          "Shot 1-4 from two and 0-3 from three.",
+          "No free-throw attempt was recorded.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 7 assists against 0 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 5 rebounds: 2 offensive and 3 defensive.",
+          "Also recorded 5 steals and 1 block.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #23.",
+          "Official plus/minus was +1 and efficiency was 14.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "Passing production is a notable part of his full-game statistical line.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:34",
+      "team": "CAN",
+      "jersey": "34",
+      "name": "Jeremy Gohier",
+      "sections": {
+        "Body/athleticism": [
+          "Available clip evidence is limited to 1 reviewed shooting action.",
+          "This evidence does not establish speed, strength or leaping ability.",
+          "Height, weight and reach remain unverified.",
+          "An athleticism grade is pending additional film."
+        ],
+        "Shooting": [
+          "Official full game: 0 points on 0-2 from the field.",
+          "Shot 0-2 from two and 0-0 from three.",
+          "No free-throw attempt was recorded.",
+          "In the reviewed clip, had 0 points on 0-1 from the field and 0-0 at the line.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 1 assist against 1 turnover.",
+          "The reviewed actions offer only a small sample of his shot creation.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 3 rebounds: 3 offensive and 0 defensive.",
+          "Also recorded 1 steal and 0 blocks.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #34.",
+          "Official plus/minus was -4 and efficiency was 2.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "No points were recorded in his official full-game line.",
+          "The retained clip ledger has 1 shooting action attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [
+        "reviewed-shot-10"
+      ],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "CAN:50",
+      "team": "CAN",
+      "jersey": "50",
+      "name": "Kurtis Baumann",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 2 points on 0-1 from the field.",
+          "Shot 0-1 from two and 0-0 from three.",
+          "Went 2-2 at the line.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 0 assists against 0 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 0 rebounds: 0 offensive and 0 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 0 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: CAN #50.",
+          "Official plus/minus was +4 and efficiency was 1.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 2 points and 0 rebounds.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:1",
+      "team": "FRA",
+      "jersey": "1",
+      "name": "Sohan Boungo",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 2 points on 1-6 from the field.",
+          "Shot 1-5 from two and 0-1 from three.",
+          "No free-throw attempt was recorded.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 1 assist against 0 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 1 rebound: 0 offensive and 1 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #1.",
+          "Official plus/minus was +4 and efficiency was -1.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 2 points and 1 rebound.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:2",
+      "team": "FRA",
+      "jersey": "2",
+      "name": "Amadou Fall",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 7 points on 3-4 from the field.",
+          "Shot 2-2 from two and 1-2 from three.",
+          "No free-throw attempt was recorded.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 4 assists against 6 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 3 rebounds: 1 offensive and 2 defensive.",
+          "Also recorded 2 steals and 0 blocks.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #2.",
+          "Official plus/minus was -5 and efficiency was 9.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 7 points and 3 rebounds.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:3",
+      "team": "FRA",
+      "jersey": "3",
+      "name": "Melvyn Vounang",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 4 points on 1-2 from the field.",
+          "Shot 1-2 from two and 0-0 from three.",
+          "Went 2-2 at the line.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 0 assists against 1 turnover.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 2 rebounds: 1 offensive and 1 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 3 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #3.",
+          "Official plus/minus was -3 and efficiency was 4.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 4 points and 2 rebounds.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:6",
+      "team": "FRA",
+      "jersey": "6",
+      "name": "Sven Ngom",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 0 points on 0-1 from the field.",
+          "Shot 0-1 from two and 0-0 from three.",
+          "No free-throw attempt was recorded.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 1 assist against 2 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 2 rebounds: 2 offensive and 0 defensive.",
+          "Also recorded 0 steals and 1 block.",
+          "Was charged with 2 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #6.",
+          "Official plus/minus was +2 and efficiency was 1.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "No points were recorded in his official full-game line.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:7",
+      "team": "FRA",
+      "jersey": "7",
+      "name": "Lorenz Sanz",
+      "sections": {
+        "Body/athleticism": [
+          "Available clip evidence is limited to 1 reviewed shooting action.",
+          "This evidence does not establish speed, strength or leaping ability.",
+          "Height, weight and reach remain unverified.",
+          "An athleticism grade is pending additional film."
+        ],
+        "Shooting": [
+          "Official full game: 12 points on 4-10 from the field.",
+          "Shot 0-1 from two and 4-9 from three.",
+          "No free-throw attempt was recorded.",
+          "In the reviewed clip, had 3 points on 1-1 from the field and 0-0 at the line.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 4 assists against 3 turnovers.",
+          "The reviewed sample includes a made three-pointer.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 1 rebound: 1 offensive and 0 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 2 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #7.",
+          "Official plus/minus was +17 and efficiency was 8.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 12 points and 1 rebound.",
+          "The retained clip ledger has 1 shooting action attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [
+        "reviewed-shot-08"
+      ],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:10",
+      "team": "FRA",
+      "jersey": "10",
+      "name": "Dan Boudine",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 0 points on 0-1 from the field.",
+          "Shot 0-0 from two and 0-1 from three.",
+          "No free-throw attempt was recorded.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 0 assists against 0 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 1 rebound: 0 offensive and 1 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 0 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #10.",
+          "Official plus/minus was -16 and efficiency was 0.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "No points were recorded in his official full-game line.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:14",
+      "team": "FRA",
+      "jersey": "14",
+      "name": "Nathan Soliman",
+      "sections": {
+        "Body/athleticism": [
+          "The reviewed clip includes a made dunk at 08:57 on the game clock.",
+          "That provides one limited view of his movement around the rim.",
+          "Height, weight and reach have not been verified.",
+          "An athleticism grade remains pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 37 points on 15-19 from the field.",
+          "Shot 11-13 from two and 4-6 from three.",
+          "Went 3-3 at the line.",
+          "In the reviewed clip, had 6 points on 3-3 from the field and 0-0 at the line.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 3 assists against 2 turnovers.",
+          "The reviewed finish supplies one example of scoring near the basket.",
+          "The AI attributed 0 partial clip dribble detections to him.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 12 rebounds: 6 offensive and 6 defensive.",
+          "Also recorded 4 steals and 1 block.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #14.",
+          "Official plus/minus was +23 and efficiency was 51.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "Scoring and rebounding stand out in his full-game statistical line.",
+          "The retained clip ledger has 3 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [
+        "reviewed-shot-04",
+        "reviewed-shot-06",
+        "reviewed-shot-16"
+      ],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:24",
+      "team": "FRA",
+      "jersey": "24",
+      "name": "Messi Yangala",
+      "sections": {
+        "Body/athleticism": [
+          "The reviewed clip includes a made finish near the basket at 09:13 on the game clock.",
+          "That provides one limited view of his movement around the rim.",
+          "Height, weight and reach have not been verified.",
+          "An athleticism grade remains pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 10 points on 4-8 from the field.",
+          "Shot 4-8 from two and 0-0 from three.",
+          "Went 2-4 at the line.",
+          "In the reviewed clip, had 2 points on 1-2 from the field and 0-2 at the line.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 0 assists against 0 turnovers.",
+          "The reviewed finish supplies one example of scoring near the basket.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 7 rebounds: 3 offensive and 4 defensive.",
+          "Also recorded 1 steal and 2 blocks.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #24.",
+          "Official plus/minus was +18 and efficiency was 14.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 10 points and 7 rebounds.",
+          "The retained clip ledger has 4 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [
+        "reviewed-shot-03",
+        "reviewed-shot-11",
+        "reviewed-shot-12",
+        "reviewed-shot-15"
+      ],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:31",
+      "team": "FRA",
+      "jersey": "31",
+      "name": "Brandon Muela",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 8 points on 3-7 from the field.",
+          "Shot 2-6 from two and 1-1 from three.",
+          "Went 1-2 at the line.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 5 assists against 0 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 4 rebounds: 1 offensive and 3 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #31.",
+          "Official plus/minus was +27 and efficiency was 12.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "Passing production is a notable part of his full-game statistical line.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:60",
+      "team": "FRA",
+      "jersey": "60",
+      "name": "Devon Agot Fortes Vieira",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 5 points on 1-3 from the field.",
+          "Shot 1-3 from two and 0-0 from three.",
+          "Went 3-4 at the line.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 0 assists against 2 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 1 rebound: 0 offensive and 1 defensive.",
+          "Also recorded 0 steals and 0 blocks.",
+          "Was charged with 3 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #60.",
+          "Official plus/minus was +17 and efficiency was 1.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 5 points and 1 rebound.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:79",
+      "team": "FRA",
+      "jersey": "79",
+      "name": "Aaron Towo-Nansi",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 10 points on 3-7 from the field.",
+          "Shot 0-1 from two and 3-6 from three.",
+          "Went 1-1 at the line.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 11 assists against 2 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "The AI attributed 3 partial clip dribble detections to him.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 3 rebounds: 0 offensive and 3 defensive.",
+          "Also recorded 2 steals and 1 block.",
+          "Was charged with 2 personal fouls.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #79.",
+          "Official plus/minus was +19 and efficiency was 21.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "Passing production is a notable part of his full-game statistical line.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    },
+    {
+      "player_id": "FRA:93",
+      "team": "FRA",
+      "jersey": "93",
+      "name": "Yohan Bassoumba",
+      "sections": {
+        "Body/athleticism": [
+          "No player-specific physical assessment is supported by this excerpt.",
+          "Height, weight and reach have not been verified.",
+          "The full-game box score cannot establish speed or strength.",
+          "An athleticism grade is pending broader film review."
+        ],
+        "Shooting": [
+          "Official full game: 2 points on 1-2 from the field.",
+          "Shot 1-1 from two and 0-1 from three.",
+          "No free-throw attempt was recorded.",
+          "No shooting action is attributed to him in the retained five-minute review ledger.",
+          "Release mechanics and shot selection still need player-specific review."
+        ],
+        "Position offense": [
+          "The full-game line shows 3 assists against 0 turnovers.",
+          "No reviewed clip sequence establishes his ball-screen or off-ball role.",
+          "A reliable player-specific dribble count is not available.",
+          "Position and offensive role remain pending player-specific film review."
+        ],
+        "Defense/rebounding": [
+          "Official full-game total was 1 rebound: 0 offensive and 1 defensive.",
+          "Also recorded 1 steal and 0 blocks.",
+          "Was charged with 1 personal foul.",
+          "Matchup defense, rotations and box-out technique remain pending film review."
+        ],
+        "Miscellaneous": [
+          "This draft covers France versus Canada in the supplied U17 game.",
+          "Player identity follows the retained roster: FRA #93.",
+          "Official plus/minus was +2 and efficiency was 6.",
+          "Biography, minutes and substitution history are unverified in this report."
+        ],
+        "Overall rating": [
+          "His full-game contribution included 2 points and 1 rebound.",
+          "The retained clip ledger has 0 shooting actions attributed to him.",
+          "Overall grade and professional projection remain pending.",
+          "Review a longer sample before setting a role or development conclusion."
+        ]
+      },
+      "evidence_ids": [],
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "scope": "Reviewed video [0,300) seconds; separate official full-game totals; partial AI dribbles"
+    }
+  ],
+  "sources": [
+    {
+      "label": "FIBA box score",
+      "url": "https://www.fiba.basketball/en/events/fiba-u17-basketball-world-cup-2026/games/132947-CAN-FRA#boxscore"
+    },
+    {
+      "label": "Game film",
+      "url": "https://www.youtube.com/watch?v=LW87yF2KZ-U"
+    }
+  ]
+}

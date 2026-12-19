@@ -1,0 +1,25 @@
+﻿player_id,team,jersey,name,PTS,FGM,FGA,2PM,2PA,3PM,3PA,FTM,FTA,unknown_outcomes,unknown_shot_types,detected_attempts,fully_resolved_attempts,coverage,FG%,2P%,3P%,FT%,other_statistics
+CAN:0,CAN,0,Isaiah Clarke,2,1,2,1,2,0,0,0,0,1,0,2,1,detected events only; missing events not repaired,,,,,pending
+CAN:1,CAN,1,Kenyon St. Louis,0,0,1,0,1,0,0,0,0,2,1,2,0,detected events only; missing events not repaired,,,,,pending
+CAN:2,CAN,2,Isaiah Hamilton,2,1,1,1,1,0,0,0,0,0,0,1,1,detected events only; missing events not repaired,100.0,100.0,,,pending
+CAN:3,CAN,3,Jordan Fisher,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+CAN:4,CAN,4,Kingston Thomas,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+CAN:5,CAN,5,Praise Badejo,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+CAN:11,CAN,11,Grady Kapuanya,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+CAN:12,CAN,12,Liam Mitakaro,2,1,3,1,2,0,1,0,0,1,0,3,2,detected events only; missing events not repaired,,,,,pending
+CAN:15,CAN,15,Noah D'Acre,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+CAN:23,CAN,23,Tristan Edwards,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+CAN:34,CAN,34,Jeremy Gohier,0,0,1,0,1,0,0,0,0,1,0,1,0,detected events only; missing events not repaired,,,,,pending
+CAN:50,CAN,50,Kurtis Baumann,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+FRA:1,FRA,1,Sohan Boungo,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+FRA:2,FRA,2,Amadou Fall,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+FRA:3,FRA,3,Melvyn Vounang,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+FRA:6,FRA,6,Sven Ngom,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+FRA:7,FRA,7,Lorenz Sanz,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+FRA:10,FRA,10,Dan Boudine,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+FRA:14,FRA,14,Nathan Soliman,0,0,1,0,1,0,0,0,0,1,0,1,0,detected events only; missing events not repaired,,,,,pending
+FRA:24,FRA,24,Messi Yangala,0,0,0,0,0,0,0,0,2,0,0,2,2,detected events only; missing events not repaired,,,,0.0,pending
+FRA:31,FRA,31,Brandon Muela,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+FRA:60,FRA,60,Devon Agot Fortes Vieira,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+FRA:79,FRA,79,Aaron Towo-Nansi,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending
+FRA:93,FRA,93,Yohan Bassoumba,0,0,0,0,0,0,0,0,0,0,0,0,0,detected events only; missing events not repaired,,,,,pending

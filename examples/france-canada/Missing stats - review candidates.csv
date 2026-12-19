@@ -1,0 +1,5 @@
+﻿id,type,video_time_s,player_id,name,team,track_id,status,automatic_candidate,counted_in_box_score,evidence,shot_id,related_track_id
+candidate-001,DREB,24.0,,,FRA,S1-T54,review_required,True,False,Model miss plus first stable post-rim controller; rebound/loose-ball and identity require review,shot-proposal-001,
+candidate-002,OREB,92.6,,,FRA,S9-T167,review_required,True,False,Model miss plus first stable post-rim controller; rebound/loose-ball and identity require review,shot-proposal-009,
+candidate-003,AST,96.33333,,,FRA,S9-T181,review_required,True,False,Teammate control before model-made field goal; direct pass and scoring judgment require review,shot-proposal-010,
+candidate-004,DREB,230.4,CAN:11,Grady Kapuanya,CAN,S19-T440,review_required,True,False,Model miss plus first stable post-rim controller; rebound/loose-ball and identity require review,shot-proposal-023,

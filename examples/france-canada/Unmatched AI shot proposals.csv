@@ -1,0 +1,5 @@
+﻿status,prediction_id,AI_video_time_s,reference_video_time_s,reference_game_clock,AI_player_id,reference_player_id,AI_made,reference_made,AI_shot_value,reference_shot_value,player_id_check,made_check,shot_value_check
+unmatched_AI_prediction,shot-proposal-015,132.66667,,,CAN:1,,,,,,no_reference_match,unknown,unknown
+unmatched_AI_prediction,shot-proposal-019,168.66667,,,FRA:14,,,,2,,no_reference_match,unknown,no_reference_match
+unmatched_AI_prediction,shot-proposal-028,260.5,,,CAN:0,,True,,2,,no_reference_match,no_reference_match,no_reference_match
+unmatched_AI_prediction,wrist-extra-28,128.33333,,,CAN:1,,,,2,,no_reference_match,unknown,no_reference_match

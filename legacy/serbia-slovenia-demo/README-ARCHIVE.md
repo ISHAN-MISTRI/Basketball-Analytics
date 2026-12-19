@@ -1,0 +1,1 @@
+Historical Serbia–Slovenia demo source. The maintained portable application is at the repository root. Downloaded vendor packages, local videos, data caches, private reports, model weights and environments are excluded. Historical scripts may retain workstation-specific paths.

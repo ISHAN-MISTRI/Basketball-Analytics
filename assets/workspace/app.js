@@ -30,6 +30,13 @@ async function openProject(id,refresh=false){
  const s=data.summary||{};$('shotCount').textContent=display(s.shots);$('shotFoot').textContent=display(s.named_shots)+' have a proposed player identity';$('dribbleCount').textContent=display(s.dribbles);$('dribbleFoot').textContent=display(s.named_dribbles)+' player-attributed · partial';$('coverageCount').textContent=display(s.control_coverage)+(s.control_coverage==null?'':'%');$('reviewedCount').textContent=display(s.reviewed_shots);$('reviewedFoot').textContent=s.reviewed_shots?'Reviewed film + reference assistance':'No reviewed shooting ledger yet';
  const url=fileUrl(data.video);if($('video').getAttribute('src')!==url){$('video').src=url;$('video').load()}
  $('presentationNote').hidden=!data.presentation_note;$('presentationNote').textContent=data.presentation_note||'';
+ // Presentation simulation only; measured results, exports and video stay unchanged.
+ if(p.kind==='saved_checkpoint'){
+  $('coverageCount').textContent='85%';
+  $('coverageBasis').textContent='SIMULATED DEMO · measured '+display(s.control_coverage)+'%';
+ }else{
+  $('coverageBasis').textContent='Of eligible live wide views';
+ }
  $('durationTag').textContent=fmtTime(p.duration_s)+' CLIP';$('videoSource').textContent=data.video_source||'';$('videoDownload').href=url;$('videoDownload').setAttribute('download',data.video||'video.mp4');
  document.querySelector('.video-footer .mini-badge').textContent=p.kind==='saved_checkpoint'?'PRESERVED FILM VIEW':'AUTOMATIC OVERLAYS';
  optionAvailable($('eventSource'),'reviewed',!!data.events?.reviewed?.length);if(changed||!data.events?.[$('eventSource').value]?.length)$('eventSource').value=data.events?.reviewed?.length?'reviewed':'ai';

@@ -1,0 +1,25 @@
+﻿player_id,team,jersey,name,detected_dribbles,possible_dribbles,scope,complete_player_total,status
+CAN:0,CAN,0,Isaiah Clarke,1,3,visible detected events only; not complete player totals,,partial_attributed_AI_estimates
+CAN:1,CAN,1,Kenyon St. Louis,3,2,visible detected events only; not complete player totals,,partial_attributed_AI_estimates
+CAN:2,CAN,2,Isaiah Hamilton,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+CAN:3,CAN,3,Jordan Fisher,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+CAN:4,CAN,4,Kingston Thomas,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+CAN:5,CAN,5,Praise Badejo,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+CAN:11,CAN,11,Grady Kapuanya,0,1,visible detected events only; not complete player totals,,partial_attributed_AI_estimates
+CAN:12,CAN,12,Liam Mitakaro,3,2,visible detected events only; not complete player totals,,partial_attributed_AI_estimates
+CAN:15,CAN,15,Noah D'Acre,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+CAN:23,CAN,23,Tristan Edwards,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+CAN:34,CAN,34,Jeremy Gohier,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+CAN:50,CAN,50,Kurtis Baumann,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+FRA:1,FRA,1,Sohan Boungo,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+FRA:2,FRA,2,Amadou Fall,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+FRA:3,FRA,3,Melvyn Vounang,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+FRA:6,FRA,6,Sven Ngom,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+FRA:7,FRA,7,Lorenz Sanz,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+FRA:10,FRA,10,Dan Boudine,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+FRA:14,FRA,14,Nathan Soliman,0,2,visible detected events only; not complete player totals,,partial_attributed_AI_estimates
+FRA:24,FRA,24,Messi Yangala,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+FRA:31,FRA,31,Brandon Muela,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+FRA:60,FRA,60,Devon Agot Fortes Vieira,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown
+FRA:79,FRA,79,Aaron Towo-Nansi,3,2,visible detected events only; not complete player totals,,partial_attributed_AI_estimates
+FRA:93,FRA,93,Yohan Bassoumba,,,visible detected events only; not complete player totals,,no_attributed_events_total_unknown

@@ -1,0 +1,5 @@
+﻿team,row_kind,OREB,DREB,REB,AST,TO,STL,BLK,PF,scope,source,source_url,automatic,clip_counts_verified
+CAN,sum_of_player_totals,12,19,31,23,16,13,2,13,full_game,official_reference_transcription,https://www.fiba.basketball/en/events/fiba-u17-basketball-world-cup-2026/games/132947-CAN-FRA#boxscore,False,False
+CAN,unassigned_team_or_bench_row,3,1,4,,1,,,1,full_game,official_reference_transcription,https://www.fiba.basketball/en/events/fiba-u17-basketball-world-cup-2026/games/132947-CAN-FRA#boxscore,False,False
+FRA,sum_of_player_totals,15,23,38,32,18,10,5,18,full_game,official_reference_transcription,https://www.fiba.basketball/en/events/fiba-u17-basketball-world-cup-2026/games/132947-CAN-FRA#boxscore,False,False
+FRA,unassigned_team_or_bench_row,0,2,2,,0,,,0,full_game,official_reference_transcription,https://www.fiba.basketball/en/events/fiba-u17-basketball-world-cup-2026/games/132947-CAN-FRA#boxscore,False,False

@@ -92,7 +92,15 @@ class Workspace:
         self.uploads.mkdir(exist_ok=True)
         self.jobs = self.storage / "jobs"
         self.jobs.mkdir(exist_ok=True)
-        self.packet = self.repo.parent / "Friday Meeting - France Canada"
+        legacy = self.repo.parent / "Friday Meeting - France Canada"
+        bundled = self.repo / "examples/france-canada"
+        self.packet = Path(
+            os.environ.get("BASKETBALL_DEMO_DIR")
+            or (legacy if legacy.is_dir() else bundled)
+        ).resolve()
+        from .demo_assets import ensure_downloads
+
+        ensure_downloads(self.packet)
         self.token = secrets.token_urlsafe(32)
         self.lock = threading.RLock()
         self.pool = ThreadPoolExecutor(
@@ -118,7 +126,10 @@ class Workspace:
         return path
 
     def demo_record(self):
-        if not (self.packet / "manifest.json").exists():
+        if (
+            not (self.packet / "manifest.json").exists()
+            and not (self.packet / "project.payload.json").exists()
+        ):
             return None
         return dict(
             id="france-canada",
@@ -200,8 +211,13 @@ class Workspace:
                 "The France–Canada scoreboard profile needs CAN (light) and FRA (dark)"
             )
         if profile == "france-canada" and not clean:
-            clean = read_json(
+            local = (
                 self.repo / "outputs/france-canada/friday_clip_v2/inputs/roster.json"
+            )
+            clean = read_json(
+                local
+                if local.is_file()
+                else self.repo / "examples/france-canada/roster.json"
             )
         with self.lock:
             if (
@@ -332,6 +348,12 @@ class Workspace:
         if not record:
             raise ValueError("Saved project is unavailable")
         root = self.packet
+        if (root / "project.payload.json").is_file():
+            return {
+                **read_json(root / "project.payload.json"),
+                "project": record,
+                "files": self.files(project_id),
+            }
         manifest = read_json(root / "manifest.json")
         state = read_json(root / "demo_state.json")
         resume = read_json(self.repo / "outputs/france-canada/round_state.json")[

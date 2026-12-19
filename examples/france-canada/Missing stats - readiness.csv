@@ -1,0 +1,11 @@
+﻿stat,logic,validated_automatic_totals,reason
+OREB,Candidate proposal rules implemented,False,Requires independent event/identity validation
+DREB,Candidate proposal rules implemented,False,Requires independent event/identity validation
+REB,Derived from validated rebound ledger,False,Requires independent event/identity validation
+AST,Candidate proposal rules implemented,False,Requires independent event/identity validation
+TO,Candidate proposal rules implemented,False,Requires independent event/identity validation
+STL,Candidate proposal rules implemented,False,Requires independent event/identity validation
+BLK,Candidate proposal rules implemented,False,Requires independent event/identity validation
+PF,Not implemented,False,"Dedicated shot-deflection evidence, official signal or complete lineup evidence required"
+SUBSTITUTIONS,Not implemented,False,"Dedicated shot-deflection evidence, official signal or complete lineup evidence required"
++/-,Not implemented,False,"Dedicated shot-deflection evidence, official signal or complete lineup evidence required"

@@ -7,15 +7,18 @@ name = "basketball-ai-review"
 version = "0.1.0"
 description = "Auditable basketball video analysis and scouting review"
 requires-python = ">=3.12,<3.13"
-dependencies = ["numpy>=2.0.2,<2.5", "opencv-python==4.11.0.86", "supervision>=0.29,<0.33", "rfdetr==1.8.1", "trackers==2.7.0", "easyocr==1.7.2", "Pillow>=10,<13", "scipy>=1.13,<1.16"]
+dependencies = []
 
 [project.optional-dependencies]
+analysis = ["numpy>=2.0.2,<2.5", "opencv-python==4.11.0.86", "supervision>=0.29,<0.33", "rfdetr==1.8.1", "trackers==2.7.0", "easyocr==1.7.2", "Pillow>=10,<13", "scipy>=1.13,<1.16", "ultralytics==8.4.240"]
+test = ["numpy>=2.0.2,<2.5", "scipy>=1.13,<1.16", "opencv-python==4.11.0.86", "Pillow>=10,<13", "lxml>=5,<7"]
 download = ["yt-dlp==2026.12.12"]
 reports = ["lxml>=5,<7"]
 pose = ["ultralytics==8.4.240"]
 
 [project.scripts]
 basketball-ai = "basketball_ai.cli:main"
+basketball-film-room = "basketball_ai.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

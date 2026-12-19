@@ -1,0 +1,1 @@
+Historical source for the earlier basketball prototype. The maintained application is at the repository root. This archive is not imported by the current app and does not have a supported standalone environment. Notebook outputs, credentials, model files, media and caches are excluded.

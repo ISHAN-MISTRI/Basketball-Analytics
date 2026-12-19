@@ -1,0 +1,566 @@
+{
+  "report_count": 24,
+  "sections": [
+    "Body/athleticism",
+    "Shooting",
+    "Position offense",
+    "Defense/rebounding",
+    "Miscellaneous",
+    "Overall rating"
+  ],
+  "sentence_range": [
+    4,
+    6
+  ],
+  "reports": [
+    {
+      "player_id": "CAN:0",
+      "team": "CAN",
+      "jersey": "0",
+      "name": "Isaiah Clarke",
+      "filename": "CAN 0 - Isaiah Clarke - Scouting report.docx",
+      "sha256": "24ebf35a63748e7f91f488db093f375b2a9c0bca81cd1f734c039d0ef28112b8",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:1",
+      "team": "CAN",
+      "jersey": "1",
+      "name": "Kenyon St. Louis",
+      "filename": "CAN 1 - Kenyon St. Louis - Scouting report.docx",
+      "sha256": "0ba302ea0325dbc361262693057d422c361548a42126c7a90f94083349e8703d",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:2",
+      "team": "CAN",
+      "jersey": "2",
+      "name": "Isaiah Hamilton",
+      "filename": "CAN 2 - Isaiah Hamilton - Scouting report.docx",
+      "sha256": "e9e0a6f9a3ae5d13566c26e2852a82f7197245f54526efbc16f3a82e1146cf0e",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:3",
+      "team": "CAN",
+      "jersey": "3",
+      "name": "Jordan Fisher",
+      "filename": "CAN 3 - Jordan Fisher - Scouting report.docx",
+      "sha256": "086910262e31c9aae5a63681c73f9934679f2fe7e799b311b96ad643f1a0acd4",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:4",
+      "team": "CAN",
+      "jersey": "4",
+      "name": "Kingston Thomas",
+      "filename": "CAN 4 - Kingston Thomas - Scouting report.docx",
+      "sha256": "477fb6ef4c3e0477dfba9418fe1c21e819f4c9577caee9bf9d963aa469f776cd",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:5",
+      "team": "CAN",
+      "jersey": "5",
+      "name": "Praise Badejo",
+      "filename": "CAN 5 - Praise Badejo - Scouting report.docx",
+      "sha256": "9a27136eca11c9528597f97ba16719f443cb41be6d91470ddba30d38e72dd0d0",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:11",
+      "team": "CAN",
+      "jersey": "11",
+      "name": "Grady Kapuanya",
+      "filename": "CAN 11 - Grady Kapuanya - Scouting report.docx",
+      "sha256": "aa3648f369b47d1a8979509f47d30b105e8610d498286ae651cdd0db7de5423b",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:12",
+      "team": "CAN",
+      "jersey": "12",
+      "name": "Liam Mitakaro",
+      "filename": "CAN 12 - Liam Mitakaro - Scouting report.docx",
+      "sha256": "5077de25eaa2549d21adbd5c1eb5dc245aded48c9ff335c5a346410951472649",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:15",
+      "team": "CAN",
+      "jersey": "15",
+      "name": "Noah D'Acre",
+      "filename": "CAN 15 - Noah D'Acre - Scouting report.docx",
+      "sha256": "14fdc325b88c2ad1042b0f0fad6f71508bae98dae1d8fd6e86a9258464364a81",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:23",
+      "team": "CAN",
+      "jersey": "23",
+      "name": "Tristan Edwards",
+      "filename": "CAN 23 - Tristan Edwards - Scouting report.docx",
+      "sha256": "e89a1695af15176686f63d48c4dfcad2e9455b4e6b3a308e8fad2f9c367af2a7",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:34",
+      "team": "CAN",
+      "jersey": "34",
+      "name": "Jeremy Gohier",
+      "filename": "CAN 34 - Jeremy Gohier - Scouting report.docx",
+      "sha256": "4c3f4a95a88b3c79aa6186ef3f3f0cdf2417cc9c3b76d7274ad91bc787894fd6",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "CAN:50",
+      "team": "CAN",
+      "jersey": "50",
+      "name": "Kurtis Baumann",
+      "filename": "CAN 50 - Kurtis Baumann - Scouting report.docx",
+      "sha256": "dad9b1d0f8d0487c59e31d3379744a369c7927f422a8fc2c351987caec26cd93",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:1",
+      "team": "FRA",
+      "jersey": "1",
+      "name": "Sohan Boungo",
+      "filename": "FRA 1 - Sohan Boungo - Scouting report.docx",
+      "sha256": "a709a9db354787f704ae4a8e5e523b92b09a76e40967c9b7951b85f0f70a929b",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:2",
+      "team": "FRA",
+      "jersey": "2",
+      "name": "Amadou Fall",
+      "filename": "FRA 2 - Amadou Fall - Scouting report.docx",
+      "sha256": "ba6711bc695e5887def5d0cc29ac9cdf1ecfbf8e4f74bb55550c157b3fff8063",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:3",
+      "team": "FRA",
+      "jersey": "3",
+      "name": "Melvyn Vounang",
+      "filename": "FRA 3 - Melvyn Vounang - Scouting report.docx",
+      "sha256": "741e68c76827ef61490898d0889400a52b283c01153207222e16f0d7a634fdf6",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:6",
+      "team": "FRA",
+      "jersey": "6",
+      "name": "Sven Ngom",
+      "filename": "FRA 6 - Sven Ngom - Scouting report.docx",
+      "sha256": "1294f4c5df7239d97fb5cff48cbe27a14f19a90f75be8c0f32eea5ef1bd622e8",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:7",
+      "team": "FRA",
+      "jersey": "7",
+      "name": "Lorenz Sanz",
+      "filename": "FRA 7 - Lorenz Sanz - Scouting report.docx",
+      "sha256": "a99d9ad823c1a02d012398cae7e63fe34d41eece06f464d522f5bd948698d940",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:10",
+      "team": "FRA",
+      "jersey": "10",
+      "name": "Dan Boudine",
+      "filename": "FRA 10 - Dan Boudine - Scouting report.docx",
+      "sha256": "687eaad431e3763a5f5cd9a4a369239c3f181b2e5bb85447c398fec768960208",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:14",
+      "team": "FRA",
+      "jersey": "14",
+      "name": "Nathan Soliman",
+      "filename": "FRA 14 - Nathan Soliman - Scouting report.docx",
+      "sha256": "a3882598af44e1e865b5b184bcd25ab46cd0fb5bd53e745b5b0cb625653466a8",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:24",
+      "team": "FRA",
+      "jersey": "24",
+      "name": "Messi Yangala",
+      "filename": "FRA 24 - Messi Yangala - Scouting report.docx",
+      "sha256": "ebbac02e54e36591bdc7e9f5578621203a6d4be9502cd3975d3a8034340adf49",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:31",
+      "team": "FRA",
+      "jersey": "31",
+      "name": "Brandon Muela",
+      "filename": "FRA 31 - Brandon Muela - Scouting report.docx",
+      "sha256": "70730cfb68723608fdccbde9cb1bc8d3c53184e660b8ac7b06308c984d699360",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:60",
+      "team": "FRA",
+      "jersey": "60",
+      "name": "Devon Agot Fortes Vieira",
+      "filename": "FRA 60 - Devon Agot Fortes Vieira - Scouting report.docx",
+      "sha256": "1ede87d6cca8bcee1b6d577112606eec9bd71a78793717a16e1952f429e28288",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:79",
+      "team": "FRA",
+      "jersey": "79",
+      "name": "Aaron Towo-Nansi",
+      "filename": "FRA 79 - Aaron Towo-Nansi - Scouting report.docx",
+      "sha256": "b579aae39e859e385044d0b685521ddd74028f316a649f1670be34ece1d55cfd",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    },
+    {
+      "player_id": "FRA:93",
+      "team": "FRA",
+      "jersey": "93",
+      "name": "Yohan Bassoumba",
+      "filename": "FRA 93 - Yohan Bassoumba - Scouting report.docx",
+      "sha256": "c2a75c0a7600cd8fb57e41a35ea22df6c00b16bb5d4591f0e4a5c19f8346d161",
+      "sentence_counts": {
+        "Body/athleticism": 4,
+        "Shooting": 5,
+        "Position offense": 4,
+        "Defense/rebounding": 4,
+        "Miscellaneous": 4,
+        "Overall rating": 4
+      },
+      "status": "AI-generated evidence draft; qualitative grades require review",
+      "changed_package_parts": [
+        "word/document.xml",
+        "word/_rels/document.xml.rels",
+        "docProps/core.xml"
+      ]
+    }
+  ],
+  "bundle_filename": "All player Word reports.zip",
+  "source_scope": "Reviewed five-minute film; official full-game stats; partial AI dribbles",
+  "qualitative_grades_complete": false,
+  "report_date": "12/17/2026",
+  "input_sha256": {
+    "template": "15e2a0e9ec66e9186bea9e1907b164d1b1f81364c5b7c15e8346bd7866352d44",
+    "official": "06d3cf385329e4603f67aeee69ca9affbdbc78b82c3bb148ce41a71a5c64320c",
+    "roster": "3e7344cdc5091cb682d903cd95b4e92f312376c12992fc04dbb1f402346b43ff",
+    "reviewed": "e371cf257428ef9da8910884eb0dc44aa44e5fa3064874351e871dde10aa3a96",
+    "shot_descriptions": "c2b535d402fd0d1042bdc123d5bdc9abfcf77985374bdfec97500d8d26632c23",
+    "control": "cc703c8438c6a98dd42f37d7945e87797ec97120394dee24bff891386b363d8f",
+    "provenance": "3c58d6132cd6ce88380005c9c0052a08ae360d1072d214c0eadeb3140c2065d9"
+  },
+  "quality_review": {
+    "visual_pages_checked": 24,
+    "pages_per_report": 1,
+    "renderer": "Microsoft Word PDF export",
+    "section_sentence_counts_checked": true,
+    "unchanged_template_parts_checked": true,
+    "status": "passed"
+  }
+}

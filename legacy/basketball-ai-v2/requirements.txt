@@ -1,0 +1,54 @@
+# Basketball AI Analytics — Requirements
+# =========================================
+# Install with:  pip install -r requirements.txt
+#
+# GPU acceleration (NVIDIA):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#
+# For the fine-tuned VLM OCR (optional):
+#   pip install unsloth trl peft
+
+# ── Core Computer Vision ──────────────────────────────────────────────────
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+supervision>=0.21.0
+
+# ── Object Detection ──────────────────────────────────────────────────────
+# RF-DETR (custom basketball model)
+# Install from the official repo:
+#   pip install rfdetr
+#   OR: pip install git+https://github.com/roboflow/rf-detr.git
+rfdetr
+
+# YOLO fallback (when rfdetr is unavailable)
+ultralytics>=8.0.0
+
+# ── Tracking ──────────────────────────────────────────────────────────────
+# ByteTrack is bundled with supervision (no extra install needed)
+# SAM 2 (optional — for pixel-level tracking):
+#   pip install 'git+https://github.com/facebookresearch/sam2.git'
+
+# ── OCR ───────────────────────────────────────────────────────────────────
+easyocr>=1.7.0
+
+# ── Team Classification ───────────────────────────────────────────────────
+# SigLIP (via HuggingFace transformers)
+transformers>=4.40.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# UMAP + KMeans
+umap-learn>=0.5.3
+scikit-learn>=1.3.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────
+tqdm>=4.65.0
+pyyaml>=6.0.0
+requests>=2.31.0
+
+# ── Optional: Fine-tuned VLM OCR (Qwen2-VL via Unsloth) ──────────────────
+# Uncomment if you export the LoRA model from Colab:
+# unsloth
+# trl
+# peft

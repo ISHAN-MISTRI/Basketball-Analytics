@@ -1,0 +1,13 @@
+﻿metric,before,after
+Neural ball observations,2155,2155
+Visible live-control coverage (%),32.1,32.1
+Detected dribble cycles,13,13
+Player-attributed detected dribbles,8,10
+Shot proposals,17,18
+Time-matched attempts,13,14
+Correct matched shooters,5,8
+Wrong matched shooters,0,0
+Unresolved matched shooters,8,6
+Correct matched outcomes,8,8
+Wrong matched outcomes,0,0
+Fully correct shot events out of 16,3,5

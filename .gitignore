@@ -6,6 +6,19 @@ __pycache__/
 *.egg-info/
 .env
 .env.*
+!.env.example
+venv/
+.cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.zip
+*.xlsx
+*.xls
+*secret*
+*tocken*
+ghp_*
 *.pem
 *.key
 *token*
@@ -18,6 +31,7 @@ outputs/**
 models/**
 !models/manifest.json
 *.mp4
+!examples/france-canada/demo_share.mp4
 *.mkv
 *.webm
 *.part
@@ -26,3 +40,8 @@ models/**
 *.onnx
 *.safetensors
 *.log
+
+*.tmp
+.DS_Store
+Thumbs.db
+legacy/**/vendor/
